@@ -38,9 +38,10 @@ svg{display:block}
 .gov-strip .sep{margin:0 9px;color:rgba(216,182,121,.45)}
 .masthead{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .masthead-in{display:flex;align-items:center;gap:22px;max-width:1360px;min-height:76px;margin:0 auto;padding:10px 36px}
-.crest{display:flex;align-items:center;justify-content:center;gap:4px;flex:none}
+.crest{display:flex;align-items:center;justify-content:center;gap:6px;flex:none}
+.crest::after{display:none}
 .crest img{display:block;width:44px;height:44px;border-radius:50%;object-fit:contain;flex:none;background:#fff}
-.crest img.jjgl{width:38px;height:38px}
+.crest img.jjgl{width:44px;height:44px}
 .mast-txt{min-width:0}
 .mast-org{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;text-transform:uppercase}
 .mast-title{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.35;color:var(--navy);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -364,8 +365,7 @@ main{padding:26px 0 0}
 .footer-grid{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;flex-wrap:wrap}
 .footer-left{max-width:860px}
 .footer-title{display:flex;align-items:center;gap:12px}
-.footer-title .crest img{width:34px;height:34px}
-.footer-title .crest img.jjgl{width:30px;height:30px}
+.footer-title .crest img,.footer-title .crest img.jjgl{width:34px;height:34px}
 .footer-title b{font-family:var(--serif);font-size:15px;color:#fff;font-weight:700;letter-spacing:.03em}
 .footer-title small{display:block;font-size:11px;color:var(--gold-bright);margin-top:2px;letter-spacing:.06em}
 .footer-desc{margin-top:14px;font-size:11.5px;line-height:1.9;color:#9cb3c8;text-align:justify}
@@ -409,8 +409,8 @@ html.is-embedded .course-aside{position:static}
   .shell,.gov-strip-in,.masthead-in,.navbar-in{padding-left:18px;padding-right:18px}
   .mast-title{font-size:15px;white-space:normal}
   .mast-en{display:none}
-  .crest img{width:38px;height:38px}
-  .crest img.jjgl{width:32px;height:32px}
+  .crest img,.crest img.jjgl{width:38px;height:38px}
+  .footer-title .crest img,.footer-title .crest img.jjgl{width:30px;height:30px}
   .navbar a .n{display:none}
   .cover-certs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cert-item:nth-child(2n){border-right:0}
