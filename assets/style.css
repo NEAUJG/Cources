@@ -371,7 +371,7 @@ main{padding:26px 0 0}
 .footer-title .crest{width:38px;height:38px;background:transparent}
 .footer-title .crest svg{width:19px;height:19px}
 .footer-title b{font-family:var(--serif);font-size:15px;color:#fff;font-weight:700;letter-spacing:.03em}
-.footer-title small{display:block;font-size:11px;color:var(--gold-bright);margin-top:2px;letter-spacing:.06em}
+.footer-title small{display:block;font-size:10px;color:var(--gold-bright);margin-top:2px;letter-spacing:.02em}
 .footer-desc{margin-top:14px;font-size:11.5px;line-height:1.9;color:#9cb3c8;text-align:justify}
 .footer-right{text-align:right;font-size:11.5px;color:#9cb3c8;line-height:2}
 .footer-right b{color:#f0d6a3;font-weight:600}
