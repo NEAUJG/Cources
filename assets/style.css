@@ -145,6 +145,7 @@ main{padding:26px 0 0}
 .acad-table .mono{font-family:var(--num);font-weight:700;color:var(--gold);letter-spacing:.04em}
 .acad-table .center{text-align:center}
 .acad-table.nw-first th:first-child,.acad-table.nw-first td:first-child{white-space:nowrap;width:112px;min-width:112px}
+.acad-table.nw-first th:nth-child(2),.acad-table.nw-first td:nth-child(2){white-space:nowrap;width:180px;min-width:180px}
 .dot-major{color:var(--navy);font-size:16px;line-height:1}
 .dot-minor{color:var(--gold);font-size:14px;line-height:1}
 .dot-none{color:#cbd5e0}
