@@ -48,7 +48,7 @@ svg{display:block}
 .mast-txt{min-width:0}
 .mast-org{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;text-transform:uppercase}
 .mast-title{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.35;color:var(--navy);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mast-en{font-family:var(--num);font-size:10px;letter-spacing:.06em;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.mast-en{font-family:var(--num);font-size:10px;letter-spacing:.035em;color:var(--faint);line-height:1.45;margin-top:2px}
 .mast-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 15px;border-radius:var(--r);border:1px solid transparent;font-size:12.5px;font-weight:600;line-height:1;white-space:nowrap;transition:background .16s,border-color .16s,color .16s}
 .btn .ico{width:14px;height:14px}
