@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script>
+/* 登录门禁：未登录访问时回到登录页（本地文件预览与 preview=1 跳过） */
+(function(){
+  try{
+    if (location.protocol === 'file:' || location.search.indexOf('preview=1') > -1) return;
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    var raw = localStorage.getItem('neau_course_session_v1');
+    var sess = raw ? JSON.parse(raw) : null;
+    if (sess && sess.account && sess.role) return;
+  }catch(e){ return; }
+  location.replace('index.html?v=20261225v');
+})();
+</script>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="筑牢大国粮仓服务“六个龙江”：项目牵引的寒地农业经营价值决策虚实融合课程群">
+<title>用户与角色管理 · 寒地粮策课程群平台</title>
+<script src="assets/auth.js?v=20261225v"></script>
+<style>
+
+:root{
+  --paper:#f5f6f8; --sheet:#fff; --sheet-2:#fafbfc; --sheet-3:#f1f4f8;
+  --navy:#0a2342; --navy-2:#113759; --blue:#1e5aa8; --blue-soft:#eaf1fa;
+  --gold:#a88246; --gold-bright:#d8b679; --gold-soft:#f8f4eb; --gold-line:#e3d6bd;
+  --ink:#132336; --ink-2:#31465c; --muted:#5f7287; --faint:#8999ab;
+  --line:#dfe5ed; --line-2:#ecf0f5; --line-strong:#c5d0dd;
+  --p1:#1e5aa8; --p2:#a66728; --p3:#1c7357; --p4:#574995; --cx:#1b7b90;
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.ico{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.gov-strip{background:var(--navy);color:#c7d6e5;font-size:11.5px;border-bottom:1px solid rgba(216,182,121,.28)}
+.gov-strip-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1360px;height:34px;margin:0 auto;padding:0 36px}
+.gov-strip b{color:#e6cfa3;font-weight:600}
+.gov-login{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 10px;border:1px solid rgba(216,182,121,.5);border-radius:3px;color:#f0d7a8;font-weight:700}
+.gov-login:hover{background:rgba(216,182,121,.16)}
+.header{background:#fff;border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:16px;max-width:1360px;min-height:74px;margin:0 auto;padding:10px 36px}
+.crests{display:flex;align-items:center;gap:6px;flex:none}
+.crests img{width:42px;height:42px;border-radius:50%;object-fit:contain;background:#fff}
+.h-txt{min-width:0;flex:1}
+.h-org{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.h-title{font-family:var(--serif);font-size:16.5px;font-weight:700;color:var(--navy);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-actions{display:flex;align-items:center;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line-strong);border-radius:4px;background:#fff;color:var(--ink-2);font-size:12px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--gold);color:var(--navy);background:var(--gold-soft)}
+.btn-dark{border-color:var(--navy);background:var(--navy);color:#fff}
+.btn-dark:hover{background:var(--navy-2);color:#fff;border-color:var(--navy-2)}
+.user-pill{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 5px;border:1px solid var(--line);border-radius:30px;background:var(--sheet-2)}
+.avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--serif);font-weight:700;font-size:13px;flex:none}
+.user-pill b{font-size:12.5px;color:var(--navy)}
+.role-tag{padding:1px 7px;border-radius:4px;font-size:10.5px;font-weight:700;border:1px solid transparent}
+.role-tag.student{background:#eaf1fa;color:#1e5aa8;border-color:#c7dbf4}
+.role-tag.teacher{background:#e9f5f0;color:#1c7357;border-color:#bfe3d5}
+.role-tag.mentor{background:#f0eef9;color:#574995;border-color:#d7d2ee}
+.role-tag.admin{background:#fbf3e6;color:#9a6420;border-color:#ebd5b2}
+
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;max-width:1360px;margin:24px auto 40px;padding:0 36px;align-items:start}
+.side{background:#fff;border:1px solid var(--line);border-radius:5px;overflow:hidden;position:sticky;top:16px}
+.side-head{padding:15px 16px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff}
+.side-head small{display:block;font-size:10px;letter-spacing:.14em;color:#d8b679;font-weight:700}
+.side-head b{display:block;margin-top:3px;font-family:var(--serif);font-size:15px}
+.side-group{padding:10px 0;border-bottom:1px solid var(--line-2)}
+.side-group:last-child{border-bottom:0}
+.side-cap{padding:4px 16px 6px;font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--faint)}
+.side a{display:flex;align-items:center;gap:8px;padding:8px 16px;font-size:12.5px;font-weight:600;color:var(--ink-2);border-left:3px solid transparent}
+.side a:hover{background:var(--sheet-2);color:var(--navy);border-left-color:var(--gold-line)}
+.side a.is-active{background:var(--gold-soft);color:var(--navy);border-left-color:var(--gold)}
+.side a .ico{width:14px;height:14px;color:var(--gold)}
+.side .logout{border:0;border-top:1px solid var(--line-2);width:100%;display:flex;align-items:center;gap:8px;padding:12px 16px;background:#fff;color:#a13333;font-size:12.5px;font-weight:700;text-align:left}
+
+.main{min-width:0}
+.hero{padding:26px 30px;border:1px solid #21486f;border-radius:5px;color:#e8f0f8;
+  background:radial-gradient(80% 120% at 92% 0%,rgba(216,182,121,.14),transparent 58%),linear-gradient(118deg,#081d36 0%,#0d2b4c 55%,#133d63 100%)}
+.hero-kicker{font-size:11px;letter-spacing:.14em;font-weight:700;color:#d8b679}
+.hero h1{margin:8px 0 0;font-family:var(--serif);font-size:26px;line-height:1.35}
+.hero p{margin:10px 0 0;font-size:13px;color:#bdd1e4;max-width:780px}
+.hero-id{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid rgba(216,182,121,.24)}
+.hero-id span{font-size:12px;color:#d4e2f0}
+.hero-id code{font-family:Consolas,"Courier New",monospace;color:#f0d7a8;background:rgba(216,182,121,.1);padding:2px 7px;border-radius:3px}
+.notice{margin-top:14px;padding:10px 14px;border:1px solid var(--gold-line);border-radius:4px;background:var(--gold-soft);color:#7c5d2c;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:4px}
+.stat b{display:block;font-family:Georgia,var(--serif);font-size:24px;color:var(--navy);line-height:1.2}
+.stat b small{font-family:var(--sans);font-size:12px;color:var(--gold);font-weight:700;margin-left:3px}
+.stat span{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.card{margin-top:16px;padding:22px 26px;background:#fff;border:1px solid var(--line);border-radius:4px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.card-head h2{margin:0;font-family:var(--serif);font-size:17px;color:var(--navy)}
+.card-head small{font-size:11px;color:var(--faint);letter-spacing:.06em}
+.perm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.perm-col{padding:14px 16px;border:1px solid var(--line-2);border-radius:4px;background:var(--sheet-2)}
+.perm-col h3{margin:0 0 10px;font-size:13px;display:flex;align-items:center;gap:7px;color:var(--navy)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.allow{background:#1c7357}.dot.readonly{background:#a88246}.dot.deny{background:#b65353}
+.perm-col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.perm-col li{font-size:12px;line-height:1.65;color:var(--ink-2);padding-left:14px;position:relative}
+.perm-col li::before{content:"";position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--line-strong)}
+.perm-empty{font-size:12px;color:var(--faint);line-height:1.7}
+.chain-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.chain-cell{padding:12px 13px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:4px;background:var(--sheet-2)}
+.chain-cell b{display:block;font-family:Georgia,serif;font-size:13px;color:var(--c)}
+.chain-cell strong{display:block;margin-top:3px;font-size:12.5px;color:var(--navy)}
+.chain-cell span{display:block;margin-top:4px;font-size:11px;color:var(--muted);line-height:1.5}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.quick a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:4px;background:var(--sheet-2);font-size:13px;font-weight:700;color:var(--navy)}
+.quick a:hover{border-color:var(--gold);background:var(--gold-soft)}
+.quick a small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;margin-top:2px}
+.quick a .ico{color:var(--gold)}
+.data-note{margin-top:16px;padding:16px 20px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:12px;color:var(--muted);line-height:1.85}
+.data-note b{color:var(--navy)}
+.guest{max-width:640px;margin:70px auto;padding:36px 40px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:5px;text-align:center}
+.guest h1{font-family:var(--serif);font-size:24px;color:var(--navy);margin:0 0 10px}
+.guest p{font-size:13px;color:var(--muted);margin:0 0 22px}
+.guest .btn-primary{height:44px;padding:0 26px;border:1px solid var(--blue);border-radius:5px;background:var(--blue);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+@media(max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .perm-grid,.quick{grid-template-columns:1fr}
+  .chain-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .gov-strip-in,.header-in,.layout{padding-left:16px;padding-right:16px}
+  .h-title{font-size:13px;white-space:normal}
+  .stats{grid-template-columns:1fr}
+  .chain-strip{grid-template-columns:1fr}
+}
+
+
+.tbl-wrap{overflow-x:auto;margin-top:4px}
+table.mtbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:780px}
+.mtbl th{padding:9px 12px;text-align:left;font-size:11px;letter-spacing:.06em;color:var(--muted);background:var(--sheet-3);border-bottom:1px solid var(--line);white-space:nowrap}
+.mtbl td{padding:9px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.mtbl tr:hover td{background:var(--sheet-2)}
+.mtbl .mono{font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:var(--ink-2)}
+.mtbl select{height:28px;padding:0 8px;border:1px solid var(--line-strong);border-radius:4px;font-size:12px;background:#fff;color:var(--ink);font-family:inherit}
+.mtbl select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.st{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.st.on{background:#e9f5f0;color:#1c7357;border-color:#bfe3d5}
+.st.off{background:#fbeeee;color:#a13333;border-color:#eec6c6}
+.st.wait{background:#fbf6ea;color:#9a6420;border-color:#ebd5b2}
+.st.done{background:#eaf1fa;color:#1e5aa8;border-color:#c7dbf4}
+.act{display:inline-flex;gap:6px;flex-wrap:wrap}
+.mbtn{height:26px;padding:0 10px;border:1px solid var(--line-strong);border-radius:4px;background:#fff;font-size:11.5px;font-weight:600;color:var(--ink-2)}
+.mbtn:hover{border-color:var(--gold);color:var(--navy);background:var(--gold-soft)}
+.mbtn.primary{border-color:var(--blue);background:var(--blue);color:#fff}
+.mbtn.primary:hover{background:#174a8c;color:#fff}
+.mbtn.danger{border-color:#d9a5a5;color:#a13333}
+.mbtn.danger:hover{background:#fbeeee;color:#8c2626}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.toolbar .grow{flex:1}
+.toolbar input[type=text]{height:32px;padding:0 12px;border:1px solid var(--line-strong);border-radius:4px;font-size:12.5px;min-width:220px;font-family:inherit}
+.toolbar input:focus{outline:2px solid var(--blue);outline-offset:1px}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;padding:10px 18px;border-radius:5px;box-shadow:0 8px 24px rgba(10,35,66,.35);opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:99;max-width:80vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.deny{max-width:640px;margin:70px auto;padding:36px 40px;background:#fff;border:1px solid var(--line);border-top:3px solid #b65353;border-radius:5px;text-align:center}
+.deny h1{font-family:var(--serif);font-size:24px;color:var(--navy);margin:0 0 10px}
+.deny p{font-size:13px;color:var(--muted);margin:0 0 22px}
+.deny .btn-primary{height:44px;padding:0 26px;border:1px solid var(--blue);border-radius:5px;background:var(--blue);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.role-note{margin-top:14px;padding:12px 16px;border:1px solid var(--line-2);border-radius:4px;background:var(--sheet-2);font-size:12px;color:var(--ink-2);line-height:1.8}
+.role-note b{color:var(--navy)}
+.bar{height:6px;border-radius:3px;background:var(--line-2);overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--blue)}
+@media(max-width:760px){
+  .header-in{flex-wrap:wrap;row-gap:8px;padding-top:12px;padding-bottom:12px}
+  .h-txt{flex:1 1 100%;order:3}
+  .h-actions{flex:1 1 100%;order:2;flex-wrap:wrap}
+  .h-org{white-space:normal}
+  .gov-strip-in{height:auto;min-height:34px;padding-top:6px;padding-bottom:6px}
+  .gov-strip-in>span{flex:1 1 100%}
+}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol>
+</svg>
+<div class="gov-strip"><div class="gov-strip-in">
+  <span><b>东北农业大学 · 经济管理学院</b>｜项目牵引的寒地农业经营价值决策虚实融合课程群</span>
+  <span>用户与角色管理 · 教学模拟数据<a class="gov-login" href="login.html?v=20261225v">切换账号</a></span>
+</div></div>
+
+<header class="header"><div class="header-in">
+  <div class="crests"><img src="assets/neau-crest.png" alt="校徽"><img src="assets/jjgl-crest.png" alt="院徽"></div>
+  <div class="h-txt">
+    <div class="h-org">NORTHEAST AGRICULTURAL UNIVERSITY · COLLEGE OF ECONOMICS &amp; MANAGEMENT</div>
+    <div class="h-title">筑牢大国粮仓服务"六个龙江"：项目牵引的寒地农业经营价值决策虚实融合课程群</div>
+  </div>
+  <div class="h-actions" id="hActions"></div>
+</div></header>
+
+<div class="deny" id="denyView" style="display:none">
+  <h1>当前角色无权访问本页面</h1>
+  <p id="denyMsg"></p>
+  <a class="btn-primary" href="login.html?v=20261225v"><svg class="ico"><use href="#i-login"/></svg>切换账号</a>
+  &nbsp;&nbsp;<a class="btn-primary" style="background:#fff;color:var(--navy);border-color:var(--line-strong)" href="workspace.html?v=20261225v">返回工作台</a>
+</div>
+
+<div class="layout" id="appView" style="display:none">
+  <aside class="side">
+    <div class="side-head"><small>ADMIN · USER MGMT</small><b>用户与角色管理</b></div>
+    <div class="side-group"><div class="side-cap">本页面</div><nav>
+<a href="admin-users.html?v=20261225v" class="is-active">用户与角色管理</a>
+<a href="workspace.html?v=20261225v">角色工作台</a>
+    </nav></div>
+    <div class="side-group"><div class="side-cap">六大栏目</div><nav id="publicMenu"></nav></div>
+    <button type="button" class="logout" id="logoutBtn">退出登录</button>
+  </aside>
+  <main class="main">
+
+    <section class="hero">
+      <div class="hero-kicker">ADMIN · USER MANAGEMENT</div>
+      <h1>用户与角色管理</h1>
+      <p>管理员拥有平台全部用户管理权限：查看账号、分配角色、重置密码、启用/停用账号，并查看操作审计日志。</p>
+      <div class="hero-id">
+        <span>当前账号 <code id="heroAccount"></code></span>
+        <span>所属单位 <code id="heroUnit"></code></span>
+        <span>数据口径 <code>教学模拟</code></span>
+      </div>
+    </section>
+    <div class="notice">本页面为静态演示：角色调整、密码重置与启停用仅写入浏览器 localStorage 模拟保存，刷新后恢复；正式部署需接入统一身份认证与后端权限校验。</div>
+    <div class="stats" id="stats"></div>
+
+    <section class="card">
+      <div class="card-head"><h2>用户列表</h2><small>USER ACCOUNTS</small></div>
+      <div class="toolbar">
+        <input type="text" id="q" placeholder="搜索账号 / 姓名 / 单位…">
+        <select id="roleFilter">
+          <option value="">全部角色</option>
+          <option value="student">学生</option>
+          <option value="teacher">教师</option>
+          <option value="mentor">企业导师</option>
+          <option value="admin">管理员</option>
+        </select>
+        <span class="grow"></span>
+        <span id="count" style="font-size:12px;color:var(--muted)"></span>
+      </div>
+      <div class="tbl-wrap"><table class="mtbl">
+        <thead><tr><th>账号</th><th>姓名</th><th>角色</th><th>单位 / 班级</th><th>状态</th><th>最近登录</th><th>操作</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+      <div class="role-note"><b>权限说明：</b>管理员可修改任何账号的角色与状态、重置密码；教师仅可查看自己任教班级的学生名单（见「教师 · 学生用户管理」页）；学生仅能维护个人资料。所有变更写入审计日志。</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>操作审计日志</h2><small>AUDIT LOG</small></div>
+      <div class="tbl-wrap"><table class="mtbl">
+        <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>对象</th><th>结果</th></tr></thead>
+        <tbody id="auditBody"></tbody>
+      </table></div>
+    </section>
+
+  </main>
+</div>
+<div id="toast"></div>
+<script>
+(function(){
+  var AUTH = window.NEAU_AUTH, VER = AUTH.VER;
+  var $ = function(id){ return document.getElementById(id); };
+  var sess = AUTH.getSession();
+  var colors = { student:'#1e5aa8', teacher:'#1c7357', mentor:'#574995', admin:'#9a6420' };
+  var ALLOW = ['admin'];
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+  if (!sess) { location.replace('index.html?v=' + VER); return; }
+  if (ALLOW.indexOf(sess.role) < 0) {
+    $('denyView').style.display = 'block';
+    $('denyMsg').textContent = '本页面仅向 管理员 开放。当前登录身份为「' + sess.roleLabel + '」，请使用对应角色账号登录，或返回工作台查看当前角色的权限范围。';
+    $('hActions').innerHTML = '<span class="user-pill"><span class="avatar" style="background:' + colors[sess.role] + '">' + sess.name.charAt(0) + '</span><b>' + sess.name + '</b><span class="role-tag ' + sess.role + '">' + sess.roleLabel + '</span></span><a class="btn" href="login.html?v=' + VER + '">切换账号</a><a class="btn btn-dark" href="workspace.html?v=' + VER + '">返回工作台</a>';
+    return;
+  }
+  $('appView').style.display = 'grid';
+  $('hActions').innerHTML =
+    '<span class="user-pill"><span class="avatar" style="background:' + colors[sess.role] + '">' + sess.name.charAt(0) + '</span><b>' + sess.name + '</b><span class="role-tag ' + sess.role + '">' + sess.roleLabel + '</span></span>' +
+    '<a class="btn" href="login.html?v=' + VER + '">切换账号</a>' +
+    '<a class="btn btn-dark" href="workspace.html?v=' + VER + '">返回工作台</a>' +
+    '<a class="btn btn-dark" href="home.html?v=' + VER + '">返回站点</a>';
+  $('publicMenu').innerHTML = AUTH.PUBLIC_LINKS.map(function(m){
+    return '<a href="' + m.href + '">' + m.label + '</a>';
+  }).join('');
+  $('logoutBtn').addEventListener('click', function(){
+    try { localStorage.removeItem('neau_course_session_v1'); } catch(e){}
+    location.href = 'index.html?v=' + VER;
+  });
+
+  var USERS = [
+    { account:'20240317', name:'沈知遥', role:'student', unit:'农业经济管理 2401 班', status:'正常', stage:'P2 财务测算', progress:42, last:'2026-12-24 15:02' },
+    { account:'20240321', name:'韩沐禾', role:'student', unit:'农业经济管理 2401 班', status:'正常', stage:'P1 产业研判', progress:18, last:'2026-12-23 09:41' },
+    { account:'20240305', name:'宋雨桐', role:'student', unit:'市场营销 2402 班', status:'正常', stage:'P3 市场变现', progress:58, last:'2026-12-25 08:12' },
+    { account:'20240330', name:'毕经纬', role:'student', unit:'财务管理 2401 班', status:'停用', stage:'P2 财务测算', progress:36, last:'2026-12-18 17:55' },
+    { account:'linshuhe', name:'林书禾', role:'teacher', unit:'《农业经济管理》课程组 · 副教授', status:'正常', stage:'—', progress:0, last:'2026-12-25 10:20' },
+    { account:'zhaoql', name:'赵桥林', role:'teacher', unit:'《财务管理》课程组 · 讲师', status:'正常', stage:'—', progress:0, last:'2026-12-24 16:44' },
+    { account:'guchengan', name:'顾承安', role:'mentor', unit:'农投集团 · 粮食产业事业部', status:'正常', stage:'—', progress:0, last:'2026-12-25 09:03' },
+    { account:'admin', name:'周砚清', role:'admin', unit:'课程群平台管理办公室', status:'正常', stage:'—', progress:0, last:'2026-12-25 11:30' }
+  ];
+  var RL = { student:'学生', teacher:'教师', mentor:'企业导师', admin:'管理员' };
+  function stTag(s){ return s === '正常' ? '<span class="st on">正常</span>' : '<span class="st off">停用</span>'; }
+
+  $('heroAccount').textContent = sess.account;
+  $('heroUnit').textContent = sess.unit;
+  var KEY = 'neau_admin_user_overrides_v1';
+  function loadOverrides(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+  function saveOverrides(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+  var ov = loadOverrides();
+  function eff(u){ var o = ov[u.account] || {}; return { role: o.role || u.role, status: o.status || u.status }; }
+  function render(){
+    var q = ($('q').value || '').trim().toLowerCase();
+    var rf = $('roleFilter').value;
+    var rows = USERS.filter(function(u){
+      var e = eff(u);
+      if (rf && e.role !== rf) return false;
+      if (q && (u.account + u.name + u.unit).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    $('tbody').innerHTML = rows.map(function(u){
+      var e = eff(u);
+      var isSelf = u.account === sess.account;
+      var roleOpts = Object.keys(RL).map(function(r){
+        return '<option value="' + r + '"' + (e.role === r ? ' selected' : '') + '>' + RL[r] + '</option>';
+      }).join('');
+      return '<tr><td class="mono">' + u.account + '</td><td><b>' + u.name + '</b>' + (isSelf ? ' <span class="st done">我</span>' : '') + '</td>' +
+        '<td><select data-acc="' + u.account + '" data-act="role"' + (isSelf ? ' disabled title="不能修改自己的角色"' : '') + '>' + roleOpts + '</select></td>' +
+        '<td>' + u.unit + '</td><td>' + stTag(e.status) + '</td><td class="mono">' + u.last + '</td>' +
+        '<td><span class="act">' +
+        '<button class="mbtn" data-acc="' + u.account + '" data-act="reset">重置密码</button>' +
+        '<button class="mbtn ' + (e.status === '正常' ? 'danger' : 'primary') + '" data-acc="' + u.account + '" data-act="toggle"' + (isSelf ? ' disabled title="不能停用自己的账号"' : '') + '>' + (e.status === '正常' ? '停用' : '启用') + '</button>' +
+        '</span></td></tr>';
+    }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--faint);padding:26px">没有匹配的用户</td></tr>';
+    $('count').textContent = '共 ' + rows.length + ' 个账号';
+    var cnt = { student:0, teacher:0, mentor:0, admin:0 };
+    USERS.forEach(function(u){ cnt[eff(u).role]++; });
+    $('stats').innerHTML =
+      '<div class="stat"><b>' + cnt.student + '<small>人</small></b><span>学生账号</span></div>' +
+      '<div class="stat"><b>' + cnt.teacher + '<small>人</small></b><span>教师账号</span></div>' +
+      '<div class="stat"><b>' + cnt.mentor + '<small>人</small></b><span>企业导师账号</span></div>' +
+      '<div class="stat"><b>' + cnt.admin + '<small>人</small></b><span>管理员账号</span></div>';
+  }
+  $('q').addEventListener('input', render);
+  $('roleFilter').addEventListener('change', render);
+  document.querySelector('.mtbl tbody#tbody').addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if (!b) return;
+    var acc = b.getAttribute('data-acc'), act = b.getAttribute('data-act');
+    var o = loadOverrides(); o[acc] = o[acc] || {};
+    if (act === 'reset') {
+      o[acc].pwdReset = new Date().toISOString().slice(0,16).replace('T',' ');
+      saveOverrides(o);
+      toast('已重置 ' + acc + ' 的密码（演示：新密码为初始密码，正式系统应短信/邮件下发）');
+      addAudit('重置密码', acc, '成功');
+    } else if (act === 'toggle') {
+      var u = USERS.filter(function(x){ return x.account === acc; })[0];
+      var cur = eff(u).status;
+      o[acc].status = cur === '正常' ? '停用' : '正常';
+      saveOverrides(o); render();
+      toast((o[acc].status === '正常' ? '已启用' : '已停用') + '账号 ' + acc);
+      addAudit(o[acc].status === '正常' ? '启用账号' : '停用账号', acc, '成功');
+    }
+  });
+  document.querySelector('.mtbl tbody#tbody').addEventListener('change', function(ev){
+    var sel = ev.target; if (sel.tagName !== 'SELECT') return;
+    var acc = sel.getAttribute('data-acc');
+    var o = loadOverrides(); o[acc] = o[acc] || {};
+    o[acc].role = sel.value; saveOverrides(o); render();
+    toast('已将 ' + acc + ' 的角色调整为「' + RL[sel.value] + '」');
+    addAudit('调整角色', acc, '成功 → ' + RL[sel.value]);
+  });
+  var AUDIT = [
+    ['2026-12-25 11:30', '周砚清（admin）', '登录平台', '本人账号', '成功'],
+    ['2026-12-24 16:44', '赵桥林（教师）', '审核 P2 阶段成果', '宋雨桐团队', '通过'],
+    ['2026-12-23 09:41', '系统', '批量导入学生账号', '2024 级 4 个专业', '成功'],
+    ['2026-12-18 17:55', '周砚清（admin）', '停用账号', '毕经纬（20240330）', '成功']
+  ];
+  function addAudit(action, target, result){
+    AUDIT.unshift([new Date().toISOString().slice(0,16).replace('T',' '), sess.name + '（admin）', action, target, result]);
+    renderAudit();
+  }
+  function renderAudit(){
+    $('auditBody').innerHTML = AUDIT.slice(0, 12).map(function(r){
+      return '<tr><td class="mono">' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td><span class="st done">' + r[4] + '</span></td></tr>';
+    }).join('');
+  }
+  render(); renderAudit();
+
+})();
+</script>
+</body>
+</html>

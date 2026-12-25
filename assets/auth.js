@@ -3,7 +3,7 @@
   'use strict';
   var SESSION_KEY = 'neau_course_session_v1';
   var LAST_KEY = 'neau_course_last_account';
-  var VER = '20261225u';
+  var VER = '20261225v';
 
   var ACCOUNTS = [
     {
@@ -33,6 +33,7 @@
       label: '学生', cockpit: '学习驾驶舱', tone: 'blue',
       desc: '查看全部六大栏目与项目任务，按五节点全过程评价推进个人学习进度。',
       menu: [
+        { label: '我的学习中心', href: 'student-center.html?v=' + VER },
         { label: '我的工作台', href: 'workspace.html?v=' + VER + '#overview' }
       ],
       stats: [
@@ -61,6 +62,7 @@
       label: '教师', cockpit: '教学驾驶舱', tone: 'teal',
       desc: '查看班级学情、各阶段成果与资源热度，履行指导、审核与交接职责。',
       menu: [
+        { label: '学生用户管理', href: 'teacher-students.html?v=' + VER },
         { label: '教学驾驶舱', href: 'workspace.html?v=' + VER + '#overview' },
         { label: '课程群驾驶舱', href: 'workspace.html?v=' + VER + '#chain' },
         { label: '数据采集', href: 'workspace.html?v=' + VER + '#data' }
@@ -89,6 +91,7 @@
       label: '企业导师', cockpit: '企业导师驾驶舱', tone: 'violet',
       desc: '以农投集团产业导师视角审阅学情、成果质量与资源使用，把关产业真实性。',
       menu: [
+        { label: '产业成果审阅', href: 'mentor-review.html?v=' + VER },
         { label: '企业导师驾驶舱', href: 'workspace.html?v=' + VER + '#overview' },
         { label: '课程群驾驶舱', href: 'workspace.html?v=' + VER + '#chain' },
         { label: '数据采集', href: 'workspace.html?v=' + VER + '#data' }
@@ -118,6 +121,7 @@
       label: '管理员', cockpit: '管理中心', tone: 'amber',
       desc: '拥有课程群全部平台配置、用户与角色、资源审核、公告发布及审计管理权限。',
       menu: [
+        { label: '用户与角色管理', href: 'admin-users.html?v=' + VER },
         { label: '管理中心', href: 'workspace.html?v=' + VER + '#overview' },
         { label: '课程群驾驶舱', href: 'workspace.html?v=' + VER + '#chain' },
         { label: '数据采集', href: 'workspace.html?v=' + VER + '#data' }
