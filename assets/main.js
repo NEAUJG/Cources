@@ -37,38 +37,38 @@
   /* 3. 一级栏目悬停弹出二级标题 + 导航高亮 */
   var COL_MENU = {
     overview: [
-      ['home.html?v=20261225z#portals', '六大栏目入口与项目接力链'],
-      ['home.html?v=20261225z#rationale', '改革缘起与建设定位'],
-      ['home.html?v=20261225z#chain', '贯穿式项目设计与五段接力']
+      ['home.html?v=20261225aa#portals', '六大栏目入口与项目接力链'],
+      ['home.html?v=20261225aa#rationale', '改革缘起与建设定位'],
+      ['home.html?v=20261225aa#chain', '贯穿式项目设计与五段接力']
     ],
     courses: [
-      ['courses.html?v=20261225z#courses', '五门核心课程'],
-      ['c5-methodology.html?v=20261225z', '《应用经济学研究方法论》课程详情'],
-      ['obe.html?v=20261225z#obe', '能力达成矩阵与「两性一度」对标'],
-      ['obe.html?v=20261225z#logic', '模块化重构与知识能力图谱'],
-      ['team.html?v=20261225z#team', '「校内教师 + 企业专家 + 期刊科研人员」三元协同']
+      ['courses.html?v=20261225aa#courses', '五门核心课程'],
+      ['c5-methodology.html?v=20261225aa', '《应用经济学研究方法论》课程详情'],
+      ['obe.html?v=20261225aa#obe', '能力达成矩阵与「两性一度」对标'],
+      ['obe.html?v=20261225aa#logic', '模块化重构与知识能力图谱'],
+      ['team.html?v=20261225aa#team', '「校内教师 + 企业专家 + 期刊科研人员」三元协同']
     ],
     guidebook: [
-      ['guidebook.html?v=20261225z#source', '项目来源与任务拆解'],
-      ['guidebook.html?v=20261225z#through', '分章任务说明与实施闭环'],
-      ['guidebook.html?v=20261225z#update', '产业内容年度更新机制']
+      ['guidebook.html?v=20261225aa#source', '项目来源与任务拆解'],
+      ['guidebook.html?v=20261225aa#through', '分章任务说明与实施闭环'],
+      ['guidebook.html?v=20261225aa#update', '产业内容年度更新机制']
     ],
     'student-guidebook': [
-      ['student-guidebook.html?v=20261225z#map', '课程群学习地图'],
-      ['student-guidebook.html?v=20261225z#learn', '怎么学、怎么做'],
-      ['student-guidebook.html?v=20261225z#submit', '怎么交：成果清单与提交规范'],
-      ['student-guidebook.html?v=20261225z#evaluate', '怎么评：五节点全过程评价与五维量表']
+      ['student-guidebook.html?v=20261225aa#map', '课程群学习地图'],
+      ['student-guidebook.html?v=20261225aa#learn', '怎么学、怎么做'],
+      ['student-guidebook.html?v=20261225aa#submit', '怎么交：成果清单与提交规范'],
+      ['student-guidebook.html?v=20261225aa#evaluate', '怎么评：五节点全过程评价与五维量表']
     ],
     resources: [
-      ['resources.html?v=20261225z#resources', '申报支撑材料与共享资源导览'],
-      ['resources.html?v=20261225z#data', '平台公开数据与统计口径说明']
+      ['resources.html?v=20261225aa#resources', '申报支撑材料与共享资源导览'],
+      ['resources.html?v=20261225aa#data', '平台公开数据与统计口径说明']
     ],
     projects: [
-      ['projects.html?v=20261225z#source', '真实项目来源与产业支撑'],
-      ['projects.html?v=20261225z#chain', 'P1—P5 阶段成果链与交接关系'],
-      ['projects.html?v=20261225z#templates', '项目资源包与运行保障'],
-      ['assessment.html?v=20261225z#eval', '全过程多元考核评价体系'],
-      ['assessment.html?v=20261225z#outcomes', '课程特色与创新、预期建设成果']
+      ['projects.html?v=20261225aa#source', '真实项目来源与产业支撑'],
+      ['projects.html?v=20261225aa#chain', 'P1—P5 阶段成果链与交接关系'],
+      ['projects.html?v=20261225aa#templates', '项目资源包与运行保障'],
+      ['assessment.html?v=20261225aa#eval', '全过程多元考核评价体系'],
+      ['assessment.html?v=20261225aa#outcomes', '课程特色与创新、预期建设成果']
     ]
   };
   Array.prototype.forEach.call(document.querySelectorAll('.navbar .nav-item'), function(item){
@@ -261,7 +261,7 @@
 
   /* 7. 页眉用户身份与权限胶囊（占据原「打印」按钮位置） */
   (function(){
-    var VER = '20261225z';
+    var VER = '20261225aa';
     var COLORS = { student:'#1e5aa8', teacher:'#1c7357', mentor:'#574995', admin:'#9a6420' };
     var host = document.querySelector('.mast-actions');
     var sess = null;
