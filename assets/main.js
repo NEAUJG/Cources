@@ -36,12 +36,21 @@
     try { new ResizeObserver(reportHeight).observe(document.body); } catch(e) {}
   }
 
-  /* 3. 导航高亮（跨页 + 页内锚点） */
+  /* 3. 六大栏目导航高亮 + 二级导航锚点高亮 */
   var links = Array.prototype.slice.call(document.querySelectorAll('.navbar a[href]'));
+  var sublinks = Array.prototype.slice.call(document.querySelectorAll('.subnav a[href]'));
   function syncNav(){
     var page = location.pathname.split('/').pop() || 'index.html';
-    var current = page + (location.hash || (document.body.getAttribute('data-nav-href') || '').replace(/^[^#]*/, ''));
-    links.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('href') === current); });
+    var col = document.body.getAttribute('data-column') || '';
+    links.forEach(function(a){
+      var active = col ? a.getAttribute('data-col') === col : a.getAttribute('href') === page;
+      a.classList.toggle('is-active', active);
+    });
+    var hash = location.hash || '';
+    sublinks.forEach(function(a){
+      var href = a.getAttribute('href');
+      a.classList.toggle('is-active', !!hash && href === page + hash);
+    });
     reportHeight();
   }
   syncNav();
@@ -149,4 +158,34 @@
     });
   });
   if (search) search.addEventListener('input', function(){ keyword = search.value.trim().toLowerCase(); applyFilter(); });
+
+  /* 6. 资源中心分类与关键词检索（仅资源页存在） */
+  var resChips = Array.prototype.slice.call(document.querySelectorAll('#resFilter [data-res-filter]'));
+  var resCards = Array.prototype.slice.call(document.querySelectorAll('#resCatalog .res'));
+  var resEmpty = document.getElementById('resEmpty');
+  var resSearch = document.getElementById('resSearch');
+  if (resChips.length && resCards.length){
+    var resCat = 'all', resKw = '';
+    function applyRes(){
+      var shown = 0;
+      resCards.forEach(function(c){
+        var catOk = resCat === 'all' || c.getAttribute('data-cat') === resCat;
+        var text = (c.getAttribute('data-key') || '') + ' ' + c.textContent;
+        var kwOk = !resKw || text.toLowerCase().indexOf(resKw) > -1;
+        var ok = catOk && kwOk;
+        c.classList.toggle('is-hidden', !ok);
+        if (ok) shown++;
+      });
+      if (resEmpty) resEmpty.classList.toggle('is-show', shown === 0);
+      reportHeight();
+    }
+    resChips.forEach(function(ch){
+      ch.addEventListener('click', function(){
+        resCat = ch.getAttribute('data-res-filter');
+        resChips.forEach(function(x){ x.classList.toggle('is-active', x === ch); });
+        applyRes();
+      });
+    });
+    if (resSearch) resSearch.addEventListener('input', function(){ resKw = resSearch.value.trim().toLowerCase(); applyRes(); });
+  }
 })();
