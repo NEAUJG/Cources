@@ -39,37 +39,37 @@
   /* 3. 一级栏目悬停弹出二级标题 + 导航高亮 */
   var COL_MENU = {
     overview: [
-      ['home.html?v=20261225m#portals', '六大栏目入口与项目接力链'],
-      ['home.html?v=20261225m#rationale', '改革缘起与建设定位'],
-      ['home.html?v=20261225m#chain', '贯穿式项目设计与四段接力']
+      ['home.html?v=20261225n#portals', '六大栏目入口与项目接力链'],
+      ['home.html?v=20261225n#rationale', '改革缘起与建设定位'],
+      ['home.html?v=20261225n#chain', '贯穿式项目设计与四段接力']
     ],
     courses: [
-      ['courses.html?v=20261225m#courses', '四门国家级一流课程'],
-      ['obe.html?v=20261225m#obe', '能力达成矩阵与「两性一度」对标'],
-      ['obe.html?v=20261225m#logic', '模块化重构与知识能力图谱'],
-      ['team.html?v=20261225m#team', '「校内教师 + 企业专家 + 期刊科研人员」三元协同']
+      ['courses.html?v=20261225n#courses', '四门国家级一流课程'],
+      ['obe.html?v=20261225n#obe', '能力达成矩阵与「两性一度」对标'],
+      ['obe.html?v=20261225n#logic', '模块化重构与知识能力图谱'],
+      ['team.html?v=20261225n#team', '「校内教师 + 企业专家 + 期刊科研人员」三元协同']
     ],
     guidebook: [
-      ['guidebook.html?v=20261225m#source', '项目来源与任务拆解'],
-      ['guidebook.html?v=20261225m#through', '分章任务说明与实施闭环'],
-      ['guidebook.html?v=20261225m#update', '产业内容年度更新机制']
+      ['guidebook.html?v=20261225n#source', '项目来源与任务拆解'],
+      ['guidebook.html?v=20261225n#through', '分章任务说明与实施闭环'],
+      ['guidebook.html?v=20261225n#update', '产业内容年度更新机制']
     ],
     'student-guidebook': [
-      ['student-guidebook.html?v=20261225m#map', '课程群学习地图'],
-      ['student-guidebook.html?v=20261225m#learn', '怎么学、怎么做'],
-      ['student-guidebook.html?v=20261225m#submit', '怎么交：成果清单与提交规范'],
-      ['student-guidebook.html?v=20261225m#evaluate', '怎么评：五节点全过程评价与四维量表']
+      ['student-guidebook.html?v=20261225n#map', '课程群学习地图'],
+      ['student-guidebook.html?v=20261225n#learn', '怎么学、怎么做'],
+      ['student-guidebook.html?v=20261225n#submit', '怎么交：成果清单与提交规范'],
+      ['student-guidebook.html?v=20261225n#evaluate', '怎么评：五节点全过程评价与四维量表']
     ],
     resources: [
-      ['resources.html?v=20261225m#resources', '申报支撑材料与共享资源导览'],
-      ['resources.html?v=20261225m#data', '平台公开数据与统计口径说明']
+      ['resources.html?v=20261225n#resources', '申报支撑材料与共享资源导览'],
+      ['resources.html?v=20261225n#data', '平台公开数据与统计口径说明']
     ],
     projects: [
-      ['projects.html?v=20261225m#source', '真实项目来源与产业支撑'],
-      ['projects.html?v=20261225m#chain', 'P1—P4 阶段成果链与交接关系'],
-      ['projects.html?v=20261225m#templates', '项目资源包与运行保障'],
-      ['assessment.html?v=20261225m#eval', '全过程多元考核评价体系'],
-      ['assessment.html?v=20261225m#outcomes', '课程特色与创新、预期建设成果']
+      ['projects.html?v=20261225n#source', '真实项目来源与产业支撑'],
+      ['projects.html?v=20261225n#chain', 'P1—P4 阶段成果链与交接关系'],
+      ['projects.html?v=20261225n#templates', '项目资源包与运行保障'],
+      ['assessment.html?v=20261225n#eval', '全过程多元考核评价体系'],
+      ['assessment.html?v=20261225n#outcomes', '课程特色与创新、预期建设成果']
     ]
   };
   Array.prototype.forEach.call(document.querySelectorAll('.navbar .nav-item'), function(item){
@@ -260,7 +260,7 @@
       var raw = localStorage.getItem('neau_course_session_v1');
       var sess = raw ? JSON.parse(raw) : null;
       if (sess && sess.name && sess.roleLabel) {
-        entry.setAttribute('href', 'workspace.html?v=20261225m');
+        entry.setAttribute('href', 'workspace.html?v=20261225n');
         entry.innerHTML = '<svg class="ico"><use href="#i-users"/></svg>' + sess.name + ' · ' + sess.roleLabel;
       }
     } catch(e) {}

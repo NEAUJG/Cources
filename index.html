@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="东北农业大学寒地农业经营价值决策虚实融合课程群平台登录：学生、教师、企业导师、管理员四类角色工作台。">
 <title>2026 年黑龙江省本科高校项目制教学改革课程群建设项目</title>
-<script src="assets/auth.js?v=20261225m"></script>
+<script src="assets/auth.js?v=20261225n"></script>
 <style>
 :root{
   --navy:#0a2342; --blue:#1e5aa8; --gold:#a88246; --gold-bright:#d8b679;
@@ -192,9 +192,9 @@ button,input{font-family:inherit;font-size:inherit}
     <div class="brand-foot">
       <p class="brand-note">真实事实仅限农投集团项目来源与经脱敏、书面授权的经营数据；账号、学情与成果进度为教学模拟数据，仅供校内评审演示。</p>
       <div class="brand-links">
-        <a href="home.html?v=20261225m">平台介绍（图文）</a>
-        <a href="resources.html?v=20261225m#resources">申报支撑材料</a>
-        <a href="student-guidebook.html?v=20261225m#evaluate">评价与权限口径</a>
+        <a href="home.html?v=20261225n" data-need-login>平台介绍（图文）</a>
+        <a href="resources.html?v=20261225n#resources" data-need-login>申报支撑材料</a>
+        <a href="student-guidebook.html?v=20261225n#evaluate" data-need-login>评价与权限口径</a>
       </div>
     </div>
   </section>
@@ -248,8 +248,8 @@ button,input{font-family:inherit;font-size:inherit}
 
     <div class="panel-foot">
       东北农业大学 · 经济管理学院 · 项目制课程群平台 · 教学模拟数据<br>
-      <a href="home.html?v=20261225m">返回平台首页</a>
-      <a href="workspace.html?v=20261225m#data">数据口径与权限说明</a>
+      <a href="home.html?v=20261225n" data-need-login>进入展示首页</a>
+      <a href="workspace.html?v=20261225n#data" data-need-login>数据口径与权限说明</a>
     </div>
   </section>
 </main>
@@ -329,6 +329,16 @@ button,input{font-family:inherit;font-size:inherit}
     password.value = 'Adm@260601';
   }
   renderDemo();
+
+  /* 登录页上的展示页入口：未登录时提示先登录，已登录可直接进入 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-need-login]'), function(a){
+    a.addEventListener('click', function(e){
+      if (AUTH.getSession()) return;
+      e.preventDefault();
+      showErr('请先登录：使用预置账号或校内账号登录后，即可进入平台展示页面。');
+      account.focus();
+    });
+  });
 
   /* 已登录时提供直达展示页 / 工作台入口 */
   (function(){
