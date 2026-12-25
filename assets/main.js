@@ -37,37 +37,37 @@
   /* 3. 一级栏目悬停弹出二级标题 + 导航高亮 */
   var COL_MENU = {
     overview: [
-      ['home.html?v=20261225r#portals', '六大栏目入口与项目接力链'],
-      ['home.html?v=20261225r#rationale', '改革缘起与建设定位'],
-      ['home.html?v=20261225r#chain', '贯穿式项目设计与四段接力']
+      ['home.html?v=20261225s#portals', '六大栏目入口与项目接力链'],
+      ['home.html?v=20261225s#rationale', '改革缘起与建设定位'],
+      ['home.html?v=20261225s#chain', '贯穿式项目设计与五段接力']
     ],
     courses: [
-      ['courses.html?v=20261225r#courses', '四门国家级一流课程'],
-      ['obe.html?v=20261225r#obe', '能力达成矩阵与「两性一度」对标'],
-      ['obe.html?v=20261225r#logic', '模块化重构与知识能力图谱'],
-      ['team.html?v=20261225r#team', '「校内教师 + 企业专家 + 期刊科研人员」三元协同']
+      ['courses.html?v=20261225s#courses', '五门核心课程'],
+      ['obe.html?v=20261225s#obe', '能力达成矩阵与「两性一度」对标'],
+      ['obe.html?v=20261225s#logic', '模块化重构与知识能力图谱'],
+      ['team.html?v=20261225s#team', '「校内教师 + 企业专家 + 期刊科研人员」三元协同']
     ],
     guidebook: [
-      ['guidebook.html?v=20261225r#source', '项目来源与任务拆解'],
-      ['guidebook.html?v=20261225r#through', '分章任务说明与实施闭环'],
-      ['guidebook.html?v=20261225r#update', '产业内容年度更新机制']
+      ['guidebook.html?v=20261225s#source', '项目来源与任务拆解'],
+      ['guidebook.html?v=20261225s#through', '分章任务说明与实施闭环'],
+      ['guidebook.html?v=20261225s#update', '产业内容年度更新机制']
     ],
     'student-guidebook': [
-      ['student-guidebook.html?v=20261225r#map', '课程群学习地图'],
-      ['student-guidebook.html?v=20261225r#learn', '怎么学、怎么做'],
-      ['student-guidebook.html?v=20261225r#submit', '怎么交：成果清单与提交规范'],
-      ['student-guidebook.html?v=20261225r#evaluate', '怎么评：五节点全过程评价与四维量表']
+      ['student-guidebook.html?v=20261225s#map', '课程群学习地图'],
+      ['student-guidebook.html?v=20261225s#learn', '怎么学、怎么做'],
+      ['student-guidebook.html?v=20261225s#submit', '怎么交：成果清单与提交规范'],
+      ['student-guidebook.html?v=20261225s#evaluate', '怎么评：五节点全过程评价与五维量表']
     ],
     resources: [
-      ['resources.html?v=20261225r#resources', '申报支撑材料与共享资源导览'],
-      ['resources.html?v=20261225r#data', '平台公开数据与统计口径说明']
+      ['resources.html?v=20261225s#resources', '申报支撑材料与共享资源导览'],
+      ['resources.html?v=20261225s#data', '平台公开数据与统计口径说明']
     ],
     projects: [
-      ['projects.html?v=20261225r#source', '真实项目来源与产业支撑'],
-      ['projects.html?v=20261225r#chain', 'P1—P4 阶段成果链与交接关系'],
-      ['projects.html?v=20261225r#templates', '项目资源包与运行保障'],
-      ['assessment.html?v=20261225r#eval', '全过程多元考核评价体系'],
-      ['assessment.html?v=20261225r#outcomes', '课程特色与创新、预期建设成果']
+      ['projects.html?v=20261225s#source', '真实项目来源与产业支撑'],
+      ['projects.html?v=20261225s#chain', 'P1—P5 阶段成果链与交接关系'],
+      ['projects.html?v=20261225s#templates', '项目资源包与运行保障'],
+      ['assessment.html?v=20261225s#eval', '全过程多元考核评价体系'],
+      ['assessment.html?v=20261225s#outcomes', '课程特色与创新、预期建设成果']
     ]
   };
   Array.prototype.forEach.call(document.querySelectorAll('.navbar .nav-item'), function(item){
@@ -151,11 +151,19 @@
       deliver:'《经营仿真推演与优化报告》',
       sub:'作为综合答辩方案可信度的核心证据，形成「方案—推演—迭代」闭环。'
     },
+    P5: {
+      color:'var(--p5)', code:'P5', kicker:'子项目五 · 结论验证',
+      title:'回答「结论是否站得住、能否被检验」',
+      desc:'对接《应用经济学研究方法论》，以真实经营数据对产业研判、财务测算与仿真推演结论开展实证检验，训练研究设计、数据收集与统计分析能力，产出《产业链经营实证分析报告》。',
+      tasks:['研究选题、文献综述与研究设计','数据收集方案与常用统计分析方法运用','双重差分、断点回归等微案例实证研讨','实证结论校验前序方案并回流修订仿真参数'],
+      deliver:'《产业链经营实证分析报告》',
+      sub:'作为综合答辩方案可信度的实证佐证，支撑「方案—推演—实证—迭代」闭环。'
+    },
     CX: {
       color:'var(--cx)', code:'CX', kicker:'综合环节 · 联合评审',
       title:'以「能不能解决真问题」检验全链条方案',
-      desc:'由校内教师、农投集团专家与期刊科研人员组成评审组，按四维量表对全链条决策方案与仿真推演优化报告进行联合评审。',
-      tasks:['提交全链条决策方案与仿真推演优化报告','校企联合答辩与四维量表评分','形成问题清单反馈至下届任务书与教学内容','优秀成果转化为案例素材、成果集与竞赛作品'],
+      desc:'由校内教师、农投集团专家与期刊科研人员组成评审组，按五维量表对全链条决策方案与仿真推演优化报告进行联合评审。',
+      tasks:['提交全链条决策方案与仿真推演优化报告','校企联合答辩与五维量表评分','形成问题清单反馈至下届任务书与教学内容','优秀成果转化为案例素材、成果集与竞赛作品'],
       deliver:'全链条决策方案 · 优秀成果集',
       sub:'实现「评价—反馈—改进」持续改进闭环，支撑课程群年度迭代。'
     }
@@ -252,7 +260,7 @@
 
   /* 7. 页眉用户身份与权限胶囊（占据原「打印」按钮位置） */
   (function(){
-    var VER = '20261225r';
+    var VER = '20261225s';
     var COLORS = { student:'#1e5aa8', teacher:'#1c7357', mentor:'#574995', admin:'#9a6420' };
     var host = document.querySelector('.mast-actions');
     var sess = null;
