@@ -3,7 +3,7 @@
   'use strict';
   var SESSION_KEY = 'neau_course_session_v1';
   var LAST_KEY = 'neau_course_last_account';
-  var VER = '20261225p';
+  var VER = '20261225q';
 
   var ACCOUNTS = [
     {
