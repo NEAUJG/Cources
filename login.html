@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="东北农业大学寒地农业经营价值决策虚实融合课程群平台登录：学生、教师、企业导师、管理员四类角色工作台。">
+<title>登录课程群平台 · 2026 年黑龙江省本科高校项目制教学改革课程群建设项目</title>
+<script src="assets/auth.js?v=20261225l"></script>
+<style>
+:root{
+  --navy:#0a2342; --blue:#1e5aa8; --gold:#a88246; --gold-bright:#d8b679;
+  --ink:#132336; --ink-2:#31465c; --muted:#5f7287; --faint:#8999ab;
+  --line:#dfe5ed; --line-2:#ecf0f5;
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);font-size:14px;line-height:1.6;
+  background:radial-gradient(110% 85% at 18% 0%,#124166 0%,#08243e 48%,#041222 100%);
+  padding:34px 20px;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+  background-image:linear-gradient(rgba(216,182,121,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(216,182,121,.12) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(180deg,#000,transparent 72%)}
+svg{display:block}
+.ico{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit;font-size:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.login-card{position:relative;z-index:1;width:100%;max-width:1100px;min-height:660px;display:grid;grid-template-columns:46% 54%;
+  background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.6),0 0 0 1px rgba(216,182,121,.18)}
+
+/* 左侧品牌墙 */
+.brand{position:relative;color:#e8f0f8;padding:38px 40px 32px;overflow:hidden;display:flex;flex-direction:column;
+  background:radial-gradient(95% 65% at 12% 4%,rgba(30,90,168,.42),transparent 62%),linear-gradient(160deg,#071c34 0%,#0b2b4c 58%,#09223d 100%)}
+.brand::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(216,182,121,.18) 1px,transparent 1px);background-size:26px 26px;opacity:.25;mask-image:linear-gradient(180deg,transparent 40%,#000)}
+.brand>*{position:relative;z-index:1}
+.brand-lockup{display:flex;align-items:center;gap:10px}
+.brand-crests{display:flex;align-items:center;gap:5px}
+.brand-crests img{width:38px;height:38px;object-fit:contain;border-radius:50%;background:#fff;display:block}
+.brand-name{min-width:0;font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.03em;color:#fff;line-height:1.3;overflow-wrap:anywhere}
+.brand-sub{margin-top:12px;min-width:0;font-size:11.5px;letter-spacing:.06em;color:#a9c4dd;overflow-wrap:anywhere}
+.brand-badge{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 11px;border:1px solid rgba(216,182,121,.45);
+  border-radius:20px;background:rgba(216,182,121,.1);color:#ecd3a5;font-size:11px;font-weight:600;letter-spacing:.04em}
+.brand-main{margin-top:34px}
+.brand-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:#d8b679;margin-bottom:12px}
+.brand h1{margin:0;font-family:var(--serif);font-size:34px;line-height:1.32;font-weight:700;color:#fff;letter-spacing:.01em}
+.brand-lead{margin:18px 0 0;max-width:400px;font-size:13px;line-height:1.85;color:#b7cde2}
+.chain{position:relative;margin-top:28px;padding:16px 14px 13px;border:1px solid rgba(216,182,121,.26);border-radius:10px;background:rgba(4,18,34,.45)}
+.chain::before{content:"";position:absolute;left:28px;right:28px;top:26px;height:1px;background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3),var(--p4),var(--cx));opacity:.7}
+.chain-row{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center}
+.chain-node{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px}
+.chain-dot{width:15px;height:15px;border-radius:50%;background:#08243e;border:2px solid var(--c,#d8b679);box-shadow:0 0 0 3px rgba(8,36,62,.9);z-index:1}
+.chain-code{font-family:Georgia,serif;font-size:12px;font-weight:700;color:#f0d7a8;letter-spacing:.03em}
+.chain-label{font-size:10.5px;color:#b7cde2;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+.stat{padding:13px 12px;border:1px solid rgba(216,182,121,.2);border-radius:9px;background:rgba(4,18,34,.36)}
+.stat b{display:block;font-family:Georgia,var(--serif);font-size:25px;line-height:1.15;color:#f0d7a8;font-weight:700}
+.stat b small{font-family:var(--sans);font-size:11px;font-weight:600;margin-left:2px}
+.stat span{display:block;margin-top:5px;font-size:10.5px;color:#9fb9d1;line-height:1.4}
+.brand-foot{margin-top:auto;padding-top:22px}
+.brand-note{font-size:10.5px;line-height:1.7;color:#8faac4;border-left:2px solid rgba(216,182,121,.5);padding-left:10px}
+.brand-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:#d8b679;font-weight:600}
+.brand-links a:hover{text-decoration:underline}
+
+/* 右侧登录表单 */
+.panel{display:flex;flex-direction:column;padding:28px 48px 22px;background:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:10px;background:#f1f4f8}
+.seg button{height:38px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.seg button.is-active{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(10,35,66,.09)}
+.panel-head{margin-top:22px}
+.panel-head h2{margin:0;font-family:var(--serif);font-size:27px;line-height:1.3;font-weight:700;color:var(--navy)}
+.panel-head p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.field{margin-top:16px}
+.field label{display:block;margin-bottom:7px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.field label em{font-style:normal;color:#c84040;margin-right:3px}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap .ico{position:absolute;left:14px;color:var(--faint)}
+.input-wrap input{width:100%;height:46px;padding:0 42px 0 40px;border:1px solid #d7e0ea;border-radius:8px;background:#fff;color:var(--ink);font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.input-wrap input::placeholder{color:#a3b1c0}
+.input-wrap input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,90,168,.11)}
+.eye{position:absolute;right:10px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:transparent;color:var(--faint);cursor:pointer}
+.eye:hover{color:var(--navy);background:#f1f4f8}
+.hint-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:12px;color:var(--muted)}
+.check{display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:var(--ink-2)}
+.check input{width:15px;height:15px;accent-color:var(--blue);margin:0;cursor:pointer}
+.err{margin-top:12px;padding:9px 12px;border:1px solid #f0c8c8;border-radius:7px;background:#fdf3f3;color:#a13333;font-size:12px;display:none}
+.err.is-show{display:block}
+.actions{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+.btn-primary,.btn-demo{width:100%;height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s,transform .1s}
+.btn-primary{border:1px solid var(--blue);background:var(--blue);color:#fff;box-shadow:0 8px 18px -10px rgba(30,90,168,.8)}
+.btn-primary:hover{background:#174d92}
+.btn-primary:active,.btn-demo:active{transform:translateY(1px)}
+.btn-demo{border:1px dashed #c5d0dd;background:#f8fafc;color:var(--ink-2);font-weight:600}
+.btn-demo:hover{background:#eff4fa;border-color:var(--blue)}
+.panel-foot{margin-top:auto;padding-top:26px;text-align:center;font-size:11px;line-height:1.8;color:var(--faint)}
+.panel-foot a{color:var(--blue);font-weight:600;margin:0 6px}
+.panel-foot a:hover{text-decoration:underline}
+
+/* 预置账号面板 */
+.demo-box{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#fafbfd;padding:12px;display:none}
+.demo-box.is-open{display:block}
+.demo-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.demo-head b{font-size:13px;color:var(--navy)}
+.demo-head p{margin:2px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
+.demo-list{display:flex;flex-direction:column;gap:8px}
+.demo-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.demo-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:14px;color:#fff;flex:none}
+.demo-main{min-width:0;flex:1}
+.demo-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.demo-name b{font-size:13px;color:var(--navy)}
+.role-tag{padding:1px 7px;border-radius:4px;font-size:10.5px;font-weight:700;border:1px solid transparent}
+.role-tag.student{background:#eaf1fa;color:#1e5aa8;border-color:#c7dbf4}
+.role-tag.teacher{background:#e9f5f0;color:#1c7357;border-color:#bfe3d5}
+.role-tag.mentor{background:#f0eef9;color:#574995;border-color:#d7d2ee}
+.role-tag.admin{background:#fbf3e6;color:#9a6420;border-color:#ebd5b2}
+.demo-meta{margin-top:2px;font-size:11px;color:var(--muted);line-height:1.5}
+.demo-meta code{font-family:Consolas,"Courier New",monospace;background:#f1f4f8;padding:1px 5px;border-radius:3px;color:var(--ink-2);font-size:11px}
+.demo-use{flex:none;height:30px;padding:0 10px;border:1px solid var(--blue);border-radius:6px;background:#fff;color:var(--blue);font-size:11.5px;font-weight:700;cursor:pointer}
+.demo-use:hover{background:var(--blue);color:#fff}
+
+@media(max-width:900px){
+  body{padding:18px 12px;align-items:flex-start}
+  .login-card{grid-template-columns:minmax(0,1fr);min-height:auto}
+  .brand,.panel{min-width:0}
+  .brand{padding:28px 26px}
+  .brand-lockup{flex-wrap:wrap}
+  .chain-row{min-width:0;gap:2px}
+  .chain-label{white-space:normal;font-size:9.5px;line-height:1.25}
+  .brand-main{margin-top:30px}
+  .brand h1{font-size:27px}
+  .brand-foot{padding-top:20px}
+  .panel{padding:26px 24px}
+}
+@media(max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .chain-label{font-size:9px}
+  .demo-item{flex-wrap:wrap}
+  .demo-use{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.3 4.2"/><path d="M6.2 6.2C3.8 8 2 12 2 12s3.5 7 10 7c1.5 0 2.8-.3 4-.9"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2"/><path d="m17 6 2 2"/></symbol>
+</svg>
+
+<main class="login-card">
+  <section class="brand" aria-label="课程群平台介绍">
+    <div>
+      <div class="brand-lockup">
+        <div class="brand-crests">
+          <img src="assets/neau-crest.png" alt="东北农业大学校徽">
+          <img src="assets/jjgl-crest.png" alt="经济管理学院院徽">
+        </div>
+        <div class="brand-name">东北农业大学 · 经济管理学院</div>
+      </div>
+      <div class="brand-sub">NORTHEAST AGRICULTURAL UNIVERSITY · COLLEGE OF ECONOMICS &amp; MANAGEMENT</div>
+      <div class="brand-badge">2026 年黑龙江省本科高校项目制教学改革课程群建设项目</div>
+    </div>
+
+    <div class="brand-main">
+      <div class="brand-eyebrow">农投集团项目牵引 · 虚实融合课程群</div>
+      <h1>把真实项目，<br>连成一门课的旅程</h1>
+      <p class="brand-lead">四门国家级一流课程与虚拟仿真实验记在同一条项目接力链上：产业研判、财务测算、市场变现、仿真推演与综合答辩逐级交接，教与学都留下可查的过程记录。</p>
+
+      <div class="chain" role="img" aria-label="项目接力链：P1 产业研判、P2 财务测算、P3 市场变现、P4 仿真推演、CX 综合答辩">
+        <div class="chain-row">
+          <div class="chain-node" style="--c:var(--p1)"><span class="chain-dot"></span><span class="chain-code">P1</span><span class="chain-label">产业研判</span></div>
+          <div class="chain-node" style="--c:var(--p2)"><span class="chain-dot"></span><span class="chain-code">P2</span><span class="chain-label">财务测算</span></div>
+          <div class="chain-node" style="--c:var(--p3)"><span class="chain-dot"></span><span class="chain-code">P3</span><span class="chain-label">市场变现</span></div>
+          <div class="chain-node" style="--c:var(--p4)"><span class="chain-dot"></span><span class="chain-code">P4</span><span class="chain-label">仿真推演</span></div>
+          <div class="chain-node" style="--c:var(--cx)"><span class="chain-dot"></span><span class="chain-code">CX</span><span class="chain-label">综合答辩</span></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>4<small>门</small></b><span>国家级一流课程</span></div>
+        <div class="stat"><b>5<small>段</small></b><span>P1—P4 / CX 项目接力</span></div>
+        <div class="stat"><b>5<small>节点</small></b><span>全过程多元评价</span></div>
+      </div>
+    </div>
+
+    <div class="brand-foot">
+      <p class="brand-note">真实事实仅限农投集团项目来源与经脱敏、书面授权的经营数据；账号、学情与成果进度为教学模拟数据，仅供校内评审演示。</p>
+      <div class="brand-links">
+        <a href="index.html?v=20261225l">平台介绍（图文）</a>
+        <a href="resources.html?v=20261225l#resources">申报支撑材料</a>
+        <a href="student-guidebook.html?v=20261225l#evaluate">评价与权限口径</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="账号登录">
+    <div class="seg" role="tablist" aria-label="登录方式">
+      <button type="button" class="is-active" id="tabLogin" role="tab" aria-selected="true">登录</button>
+      <button type="button" id="tabDemo" role="tab" aria-selected="false">预置账号（评审）</button>
+    </div>
+
+    <div class="panel-head">
+      <h2 id="formTitle">登录课程群平台</h2>
+      <p id="formDesc">使用校内账号或学号登录，系统将按角色进入对应工作台。</p>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="account"><em>*</em>账号 *</label>
+        <div class="input-wrap">
+          <svg class="ico"><use href="#i-user"/></svg>
+          <input id="account" name="account" type="text" autocomplete="username" placeholder="请输入学号或校内账号" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="password"><em>*</em>密码 *（明文显示）</label>
+        <div class="input-wrap">
+          <svg class="ico"><use href="#i-lock"/></svg>
+          <input id="password" name="password" type="text" autocomplete="current-password" placeholder="请输入密码" required>
+          <button type="button" class="eye" id="toggleEye" title="切换密码显示/隐藏" aria-label="切换密码显示/隐藏"><svg class="ico"><use href="#i-eye"/></svg></button>
+        </div>
+      </div>
+      <div class="hint-row">
+        <label class="check"><input type="checkbox" id="remember" checked> 记住账号</label>
+        <span>忘记密码请联系平台管理员重置</span>
+      </div>
+      <div class="err" id="errBox" role="alert" aria-live="assertive"></div>
+      <div class="actions">
+        <button type="submit" class="btn-primary"><svg class="ico"><use href="#i-login"/></svg>登录</button>
+        <button type="button" class="btn-demo" id="btnDemo"><svg class="ico"><use href="#i-key"/></svg>预置账号（校内评审用）</button>
+      </div>
+    </form>
+
+    <div class="demo-box" id="demoBox">
+      <div class="demo-head">
+        <div><b>预置账号（校内评审用）</b><p>以下账号与明文密码用于角色权限演示，点击「填入并登录」即可进入对应工作台。</p></div>
+      </div>
+      <div class="demo-list" id="demoList"></div>
+    </div>
+
+    <div class="panel-foot">
+      东北农业大学 · 经济管理学院 · 项目制课程群平台 · 教学模拟数据<br>
+      <a href="index.html?v=20261225l">返回平台首页</a>
+      <a href="workspace.html?v=20261225l#data">数据口径与权限说明</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var AUTH = window.NEAU_AUTH;
+  var $ = function(id){ return document.getElementById(id); };
+  var account = $('account'), password = $('password'), remember = $('remember'), errBox = $('errBox');
+  var demoBox = $('demoBox'), demoList = $('demoList');
+  var tabLogin = $('tabLogin'), tabDemo = $('tabDemo');
+
+  var colors = { student:'#1e5aa8', teacher:'#1c7357', mentor:'#574995', admin:'#9a6420' };
+
+  function showErr(msg){ errBox.textContent = msg || ''; errBox.classList.toggle('is-show', !!msg); }
+  function openDemo(open){
+    demoBox.classList.toggle('is-open', open);
+    tabDemo.classList.toggle('is-active', open);
+    tabLogin.classList.toggle('is-active', !open);
+    tabDemo.setAttribute('aria-selected', open ? 'true' : 'false');
+    tabLogin.setAttribute('aria-selected', open ? 'false' : 'true');
+    $('formTitle').textContent = open ? '预置账号一览' : '登录课程群平台';
+    $('formDesc').textContent = open ? '四类角色权限与定位对应参考平台，所有姓名与密码均为评审演示数据。' : '使用校内账号或学号登录，系统将按角色进入对应工作台。';
+  }
+  function fillAndLogin(item){
+    account.value = item.account;
+    password.value = item.password;
+    remember.checked = true;
+    showErr('');
+    var sess = AUTH.setSession(item.account, true);
+    if (sess) location.href = 'workspace.html?v=' + AUTH.VER;
+  }
+  function renderDemo(){
+    demoList.innerHTML = '';
+    AUTH.ACCOUNTS.forEach(function(item){
+      var row = document.createElement('div');
+      row.className = 'demo-item';
+      row.innerHTML =
+        '<div class="demo-avatar" style="background:' + colors[item.role] + '">' + item.name.charAt(0) + '</div>' +
+        '<div class="demo-main">' +
+          '<div class="demo-name"><b>' + item.name + '</b><span class="role-tag ' + item.role + '">' + item.roleLabel + '</span></div>' +
+          '<div class="demo-meta">账号 <code>' + item.account + '</code> · 密码 <code>' + item.password + '</code> · ' + item.unit + '</div>' +
+        '</div>' +
+        '<button type="button" class="demo-use">填入并登录</button>';
+      row.querySelector('.demo-use').addEventListener('click', function(){ fillAndLogin(item); });
+      demoList.appendChild(row);
+    });
+  }
+
+  $('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var acc = account.value.trim(), pwd = password.value.trim();
+    if (!acc || !pwd) { showErr('请输入账号和密码。'); return; }
+    var hit = null;
+    for (var i=0;i<AUTH.ACCOUNTS.length;i++){
+      if (AUTH.ACCOUNTS[i].account === acc && AUTH.ACCOUNTS[i].password === pwd) { hit = AUTH.ACCOUNTS[i]; break; }
+    }
+    if (!hit) { showErr('账号或密码不正确，请核对预置账号列表中的明文凭据。'); return; }
+    var sess = AUTH.setSession(acc, remember.checked);
+    if (sess) location.href = 'workspace.html?v=' + AUTH.VER;
+  });
+
+  $('toggleEye').addEventListener('click', function(){
+    var hide = password.type === 'text';
+    password.type = hide ? 'password' : 'text';
+    this.querySelector('use').setAttribute('href', hide ? '#i-eye-off' : '#i-eye');
+    this.title = hide ? '显示明文密码' : '隐藏密码';
+  });
+  tabLogin.addEventListener('click', function(){ openDemo(false); });
+  tabDemo.addEventListener('click', function(){ openDemo(true); });
+  $('btnDemo').addEventListener('click', function(){ openDemo(!demoBox.classList.contains('is-open')); });
+
+  var last = AUTH.getLastAccount();
+  if (last) account.value = last;
+  else {
+    account.value = 'admin';
+    password.value = 'Adm@260601';
+  }
+  renderDemo();
+})();
+</script>
+</body>
+</html>
