@@ -2,11 +2,24 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<script>
+/* 登录门禁：未登录访问展示页时回到首页登录页（本地文件预览与 preview=1 跳过） */
+(function(){
+  try{
+    if (location.protocol === 'file:' || location.search.indexOf('preview=1') > -1) return;
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    var raw = localStorage.getItem('neau_course_session_v1');
+    var sess = raw ? JSON.parse(raw) : null;
+    if (sess && sess.account && sess.role) return;
+  }catch(e){ return; }
+  location.replace('index.html?v=20261225m');
+})();
+</script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="寒地农业经营价值决策虚实融合课程群平台角色工作台：学生、教师、企业导师与管理员权限视图。">
 <title>角色工作台 · 2026 年黑龙江省本科高校项目制教学改革课程群建设项目</title>
-<script src="assets/auth.js?v=20261225l"></script>
+<script src="assets/auth.js?v=20261225m"></script>
 <style>
 :root{
   --paper:#f5f6f8; --sheet:#fff; --sheet-2:#fafbfc; --sheet-3:#f1f4f8;
@@ -141,7 +154,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 </svg>
 <div class="gov-strip"><div class="gov-strip-in">
   <span><b>东北农业大学 · 经济管理学院</b>｜2026 年黑龙江省本科高校项目制教学改革课程群建设项目</span>
-  <span>角色工作台 · 教学模拟数据<a class="gov-login" href="login.html?v=20261225l">切换账号</a></span>
+  <span>角色工作台 · 教学模拟数据<a class="gov-login" href="login.html?v=20261225m">切换账号</a></span>
 </div></div>
 
 <header class="header"><div class="header-in">
@@ -156,7 +169,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 <div id="guestView" class="guest" style="display:none">
   <h1>请先登录课程群平台</h1>
   <p>角色工作台需按学生、教师、企业导师或管理员身份验证后进入；可使用登录页预置账号（明文密码）快速体验。</p>
-  <a class="btn-primary" href="login.html?v=20261225l"><svg class="ico"><use href="#i-login"/></svg>前往登录</a>
+  <a class="btn-primary" href="login.html?v=20261225m"><svg class="ico"><use href="#i-login"/></svg>前往登录</a>
 </div>
 
 <div class="layout" id="appView" style="display:none">
@@ -235,7 +248,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
   $('hActions').innerHTML =
     '<span class="user-pill"><span class="avatar" style="background:' + colors[sess.role] + '">' + sess.name.charAt(0) + '</span><b>' + sess.name + '</b><span class="role-tag ' + sess.role + '">' + sess.roleLabel + '</span></span>' +
     '<a class="btn" href="login.html?v=' + VER + '">切换账号</a>' +
-    '<a class="btn btn-dark" href="index.html?v=' + VER + '">返回站点</a>';
+    '<a class="btn btn-dark" href="home.html?v=' + VER + '">返回站点</a>';
 
   $('roleMenu').innerHTML = role.menu.map(function(m){
     return '<a href="' + m.href + '" class="is-active">' + ico(m.label) + m.label + '</a>';
@@ -276,7 +289,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
     student:[['student-guidebook.html?v='+VER+'#map','学生指导书','学习地图、提交规范与五节点评价'],['guidebook.html?v='+VER+'#source','项目指导书','P1—P4 任务拆解与年度更新'],['projects.html?v='+VER+'#templates','项目资源包','任务书与成果模板']],
     teacher:[['courses.html?v='+VER+'#courses','课程平台','四门国家级一流课程'],['projects.html?v='+VER+'#chain','项目中心','阶段交接与成果链'],['assessment.html?v='+VER+'#eval','考核评价体系','四维量表与全过程评价']],
     mentor:[['projects.html?v='+VER+'#source','真实项目来源','农投集团工单与产业支撑'],['projects.html?v='+VER+'#chain','P1—P4 成果链','成果审阅与交接关系'],['resources.html?v='+VER+'#resources','资源中心','脱敏数据集与支撑材料']],
-    admin:[['resources.html?v='+VER+'#resources','资源中心','申报支撑材料与共享池'],['index.html?v='+VER+'#portals','总览','六大栏目与项目接力链'],['assessment.html?v='+VER+'#outcomes','特色与预期成果','建设成效与评价口径']]
+    admin:[['resources.html?v='+VER+'#resources','资源中心','申报支撑材料与共享池'],['home.html?v='+VER+'#portals','总览','六大栏目与项目接力链'],['assessment.html?v='+VER+'#outcomes','特色与预期成果','建设成效与评价口径']]
   }[sess.role];
   $('quickLinks').innerHTML = QUICK.map(function(q){
     return '<a href="' + q[0] + '"><span>' + q[1] + '<small>' + q[2] + '</small></span><svg class="ico"><use href="#i-arrow"/></svg></a>';

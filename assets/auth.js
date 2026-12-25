@@ -3,7 +3,7 @@
   'use strict';
   var SESSION_KEY = 'neau_course_session_v1';
   var LAST_KEY = 'neau_course_last_account';
-  var VER = '20261225l';
+  var VER = '20261225m';
 
   var ACCOUNTS = [
     {
@@ -140,7 +140,7 @@
   };
 
   var PUBLIC_LINKS = [
-    { label: '总览', href: 'index.html?v=' + VER },
+    { label: '总览', href: 'home.html?v=' + VER },
     { label: '课程平台', href: 'courses.html?v=' + VER },
     { label: '项目指导书', href: 'guidebook.html?v=' + VER },
     { label: '学生指导书', href: 'student-guidebook.html?v=' + VER },
