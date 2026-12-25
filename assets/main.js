@@ -39,42 +39,42 @@
   /* 3. 一级栏目悬停弹出二级标题 + 导航高亮 */
   var COL_MENU = {
     overview: [
-      ['index.html', '栏目首页'],
-      ['index.html#portals', '栏目导航'],
-      ['index.html#rationale', '改革缘起与建设定位'],
-      ['index.html#chain', '贯穿式项目接力']
+      ['index.html?v=20261225g', '栏目首页'],
+      ['index.html?v=20261225g#portals', '栏目导航'],
+      ['index.html?v=20261225g#rationale', '改革缘起与建设定位'],
+      ['index.html?v=20261225g#chain', '贯穿式项目接力']
     ],
     courses: [
-      ['courses.html', '栏目首页'],
-      ['obe.html#obe', 'OBE 能力矩阵'],
-      ['obe.html#logic', '知识图谱'],
-      ['team.html#team', '三元协同团队']
+      ['courses.html?v=20261225g', '栏目首页'],
+      ['obe.html?v=20261225g#obe', 'OBE 能力矩阵'],
+      ['obe.html?v=20261225g#logic', '知识图谱'],
+      ['team.html?v=20261225g#team', '三元协同团队']
     ],
     guidebook: [
-      ['guidebook.html', '栏目首页'],
-      ['guidebook.html#source', '项目来源与拆解'],
-      ['guidebook.html#through', '课程贯穿设计'],
-      ['guidebook.html#update', '产业内容更新机制']
+      ['guidebook.html?v=20261225g', '栏目首页'],
+      ['guidebook.html?v=20261225g#source', '项目来源与拆解'],
+      ['guidebook.html?v=20261225g#through', '课程贯穿设计'],
+      ['guidebook.html?v=20261225g#update', '产业内容更新机制']
     ],
     'student-guidebook': [
-      ['student-guidebook.html', '栏目首页'],
-      ['student-guidebook.html#map', '学习地图'],
-      ['student-guidebook.html#learn', '怎么学 / 怎么做'],
-      ['student-guidebook.html#submit', '怎么交'],
-      ['student-guidebook.html#evaluate', '怎么评']
+      ['student-guidebook.html?v=20261225g', '栏目首页'],
+      ['student-guidebook.html?v=20261225g#map', '学习地图'],
+      ['student-guidebook.html?v=20261225g#learn', '怎么学 / 怎么做'],
+      ['student-guidebook.html?v=20261225g#submit', '怎么交'],
+      ['student-guidebook.html?v=20261225g#evaluate', '怎么评']
     ],
     resources: [
-      ['resources.html', '栏目首页'],
-      ['resources.html#resFilter', '资源分类检索'],
-      ['resources.html#resources', '申报支撑材料'],
-      ['resources.html#data', '数据口径说明']
+      ['resources.html?v=20261225g', '栏目首页'],
+      ['resources.html?v=20261225g#resFilter', '资源分类检索'],
+      ['resources.html?v=20261225g#resources', '申报支撑材料'],
+      ['resources.html?v=20261225g#data', '数据口径说明']
     ],
     projects: [
-      ['projects.html', '栏目首页'],
-      ['projects.html#chain', '四段成果链'],
-      ['projects.html#templates', '任务书与成果模板'],
-      ['assessment.html#eval', '考核评价体系'],
-      ['assessment.html#outcomes', '特色与预期成果']
+      ['projects.html?v=20261225g', '栏目首页'],
+      ['projects.html?v=20261225g#chain', '四段成果链'],
+      ['projects.html?v=20261225g#templates', '任务书与成果模板'],
+      ['assessment.html?v=20261225g#eval', '考核评价体系'],
+      ['assessment.html?v=20261225g#outcomes', '特色与预期成果']
     ]
   };
   Array.prototype.forEach.call(document.querySelectorAll('.navbar .nav-item'), function(item){
@@ -103,10 +103,11 @@
       a.classList.toggle('is-active', active);
     });
     var hash = location.hash || '';
+    function cleanHref(h){ return h.replace(/\?v=[^#]*/, ''); }
     var matched = false;
     sublinks.forEach(function(a){
       var href = a.getAttribute('href');
-      var active = !!hash && href === page + hash;
+      var active = !!hash && cleanHref(href) === page + hash;
       if (active) matched = true;
       a.classList.toggle('is-active', active);
     });
@@ -114,7 +115,7 @@
       var home = sublinks.filter(function(a){
         var item = a.closest ? a.closest('.nav-item') : null;
         var top = item ? item.querySelector('a[data-col]') : null;
-        return top && top.classList.contains('is-active') && a.getAttribute('href').split('#')[0] === page;
+        return top && top.classList.contains('is-active') && cleanHref(a.getAttribute('href')).split('#')[0] === page;
       })[0];
       if (home) home.classList.add('is-active');
     }
