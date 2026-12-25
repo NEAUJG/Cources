@@ -36,9 +36,9 @@
     try { new ResizeObserver(reportHeight).observe(document.body); } catch(e) {}
   }
 
-  /* 3. 六大栏目导航高亮 + 二级导航锚点高亮 */
+  /* 3. 六大栏目导航高亮 + 左侧二级标题高亮 */
   var links = Array.prototype.slice.call(document.querySelectorAll('.navbar a[href]'));
-  var sublinks = Array.prototype.slice.call(document.querySelectorAll('.subnav a[href]'));
+  var sublinks = Array.prototype.slice.call(document.querySelectorAll('.sb-list a[href]'));
   function syncNav(){
     var page = location.pathname.split('/').pop() || 'index.html';
     var col = document.body.getAttribute('data-column') || '';
@@ -47,10 +47,17 @@
       a.classList.toggle('is-active', active);
     });
     var hash = location.hash || '';
+    var matched = false;
     sublinks.forEach(function(a){
       var href = a.getAttribute('href');
-      a.classList.toggle('is-active', !!hash && href === page + hash);
+      var active = !!hash && href === page + hash;
+      if (active) matched = true;
+      a.classList.toggle('is-active', active);
     });
+    if (!matched && sublinks.length) {
+      var first = sublinks.filter(function(a){ return a.getAttribute('href').split('#')[0] === page; })[0] || sublinks[0];
+      first.classList.add('is-active');
+    }
     reportHeight();
   }
   syncNav();
