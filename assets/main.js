@@ -39,36 +39,36 @@
   /* 3. 一级栏目悬停弹出二级标题 + 导航高亮 */
   var COL_MENU = {
     overview: [
-      ['index.html?v=20261225h#portals', '栏目导航'],
-      ['index.html?v=20261225h#rationale', '改革缘起与建设定位'],
-      ['index.html?v=20261225h#chain', '贯穿式项目接力']
+      ['index.html?v=20261225i#portals', '栏目导航'],
+      ['index.html?v=20261225i#rationale', '改革缘起与建设定位'],
+      ['index.html?v=20261225i#chain', '贯穿式项目接力']
     ],
     courses: [
-      ['obe.html?v=20261225h#obe', 'OBE 能力矩阵'],
-      ['obe.html?v=20261225h#logic', '知识图谱'],
-      ['team.html?v=20261225h#team', '三元协同团队']
+      ['obe.html?v=20261225i#obe', 'OBE 能力矩阵'],
+      ['obe.html?v=20261225i#logic', '知识图谱'],
+      ['team.html?v=20261225i#team', '三元协同团队']
     ],
     guidebook: [
-      ['guidebook.html?v=20261225h#source', '项目来源与拆解'],
-      ['guidebook.html?v=20261225h#through', '课程贯穿设计'],
-      ['guidebook.html?v=20261225h#update', '产业内容更新机制']
+      ['guidebook.html?v=20261225i#source', '项目来源与拆解'],
+      ['guidebook.html?v=20261225i#through', '课程贯穿设计'],
+      ['guidebook.html?v=20261225i#update', '产业内容更新机制']
     ],
     'student-guidebook': [
-      ['student-guidebook.html?v=20261225h#map', '学习地图'],
-      ['student-guidebook.html?v=20261225h#learn', '怎么学 / 怎么做'],
-      ['student-guidebook.html?v=20261225h#submit', '怎么交'],
-      ['student-guidebook.html?v=20261225h#evaluate', '怎么评']
+      ['student-guidebook.html?v=20261225i#map', '学习地图'],
+      ['student-guidebook.html?v=20261225i#learn', '怎么学 / 怎么做'],
+      ['student-guidebook.html?v=20261225i#submit', '怎么交'],
+      ['student-guidebook.html?v=20261225i#evaluate', '怎么评']
     ],
     resources: [
-      ['resources.html?v=20261225h#resFilter', '资源分类检索'],
-      ['resources.html?v=20261225h#resources', '申报支撑材料'],
-      ['resources.html?v=20261225h#data', '数据口径说明']
+      ['resources.html?v=20261225i#resFilter', '资源分类检索'],
+      ['resources.html?v=20261225i#resources', '申报支撑材料'],
+      ['resources.html?v=20261225i#data', '数据口径说明']
     ],
     projects: [
-      ['projects.html?v=20261225h#chain', '四段成果链'],
-      ['projects.html?v=20261225h#templates', '任务书与成果模板'],
-      ['assessment.html?v=20261225h#eval', '考核评价体系'],
-      ['assessment.html?v=20261225h#outcomes', '特色与预期成果']
+      ['projects.html?v=20261225i#chain', '四段成果链'],
+      ['projects.html?v=20261225i#templates', '任务书与成果模板'],
+      ['assessment.html?v=20261225i#eval', '考核评价体系'],
+      ['assessment.html?v=20261225i#outcomes', '特色与预期成果']
     ]
   };
   Array.prototype.forEach.call(document.querySelectorAll('.navbar .nav-item'), function(item){
