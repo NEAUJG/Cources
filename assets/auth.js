@@ -1,9 +1,9 @@
-/* 寒地农业经营价值决策虚实融合课程群 · 登录与角色权限配置（教学模拟 / 校内评审用） */
+/* 筑牢大国粮仓服务"六个龙江"：项目牵引的寒地农业经营价值决策虚实融合课程群 · 登录与角色权限配置（教学模拟 / 校内评审用） */
 (function (global) {
   'use strict';
   var SESSION_KEY = 'neau_course_session_v1';
   var LAST_KEY = 'neau_course_last_account';
-  var VER = '20261225s';
+  var VER = '20261225t';
 
   var ACCOUNTS = [
     {
