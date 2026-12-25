@@ -39,42 +39,36 @@
   /* 3. 一级栏目悬停弹出二级标题 + 导航高亮 */
   var COL_MENU = {
     overview: [
-      ['index.html?v=20261225g', '栏目首页'],
-      ['index.html?v=20261225g#portals', '栏目导航'],
-      ['index.html?v=20261225g#rationale', '改革缘起与建设定位'],
-      ['index.html?v=20261225g#chain', '贯穿式项目接力']
+      ['index.html?v=20261225h#portals', '栏目导航'],
+      ['index.html?v=20261225h#rationale', '改革缘起与建设定位'],
+      ['index.html?v=20261225h#chain', '贯穿式项目接力']
     ],
     courses: [
-      ['courses.html?v=20261225g', '栏目首页'],
-      ['obe.html?v=20261225g#obe', 'OBE 能力矩阵'],
-      ['obe.html?v=20261225g#logic', '知识图谱'],
-      ['team.html?v=20261225g#team', '三元协同团队']
+      ['obe.html?v=20261225h#obe', 'OBE 能力矩阵'],
+      ['obe.html?v=20261225h#logic', '知识图谱'],
+      ['team.html?v=20261225h#team', '三元协同团队']
     ],
     guidebook: [
-      ['guidebook.html?v=20261225g', '栏目首页'],
-      ['guidebook.html?v=20261225g#source', '项目来源与拆解'],
-      ['guidebook.html?v=20261225g#through', '课程贯穿设计'],
-      ['guidebook.html?v=20261225g#update', '产业内容更新机制']
+      ['guidebook.html?v=20261225h#source', '项目来源与拆解'],
+      ['guidebook.html?v=20261225h#through', '课程贯穿设计'],
+      ['guidebook.html?v=20261225h#update', '产业内容更新机制']
     ],
     'student-guidebook': [
-      ['student-guidebook.html?v=20261225g', '栏目首页'],
-      ['student-guidebook.html?v=20261225g#map', '学习地图'],
-      ['student-guidebook.html?v=20261225g#learn', '怎么学 / 怎么做'],
-      ['student-guidebook.html?v=20261225g#submit', '怎么交'],
-      ['student-guidebook.html?v=20261225g#evaluate', '怎么评']
+      ['student-guidebook.html?v=20261225h#map', '学习地图'],
+      ['student-guidebook.html?v=20261225h#learn', '怎么学 / 怎么做'],
+      ['student-guidebook.html?v=20261225h#submit', '怎么交'],
+      ['student-guidebook.html?v=20261225h#evaluate', '怎么评']
     ],
     resources: [
-      ['resources.html?v=20261225g', '栏目首页'],
-      ['resources.html?v=20261225g#resFilter', '资源分类检索'],
-      ['resources.html?v=20261225g#resources', '申报支撑材料'],
-      ['resources.html?v=20261225g#data', '数据口径说明']
+      ['resources.html?v=20261225h#resFilter', '资源分类检索'],
+      ['resources.html?v=20261225h#resources', '申报支撑材料'],
+      ['resources.html?v=20261225h#data', '数据口径说明']
     ],
     projects: [
-      ['projects.html?v=20261225g', '栏目首页'],
-      ['projects.html?v=20261225g#chain', '四段成果链'],
-      ['projects.html?v=20261225g#templates', '任务书与成果模板'],
-      ['assessment.html?v=20261225g#eval', '考核评价体系'],
-      ['assessment.html?v=20261225g#outcomes', '特色与预期成果']
+      ['projects.html?v=20261225h#chain', '四段成果链'],
+      ['projects.html?v=20261225h#templates', '任务书与成果模板'],
+      ['assessment.html?v=20261225h#eval', '考核评价体系'],
+      ['assessment.html?v=20261225h#outcomes', '特色与预期成果']
     ]
   };
   Array.prototype.forEach.call(document.querySelectorAll('.navbar .nav-item'), function(item){
@@ -85,7 +79,7 @@
     var drop = document.createElement('div');
     drop.className = 'nav-drop';
     drop.setAttribute('role', 'menu');
-    var html = '<div class="nd-cap">二级标题</div>';
+    var html = '';
     for (var i = 0; i < list.length; i++) {
       html += '<a href="' + list[i][0] + '" role="menuitem"><span>' + list[i][1] + '</span></a>';
     }
