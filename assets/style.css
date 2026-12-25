@@ -53,6 +53,28 @@ svg{display:block}
 .mast-title{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.35;color:var(--navy);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mast-en{font-family:var(--num);font-size:10px;letter-spacing:.035em;color:var(--faint);line-height:1.45;margin-top:2px}
 .mast-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+/* 页眉用户身份与权限胶囊（原「打印」按钮位置） */
+.mh-user-wrap{position:relative;flex:none;display:inline-flex}
+.mh-user{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 11px 0 5px;border:1px solid var(--line);border-radius:36px;background:var(--sheet-2);cursor:pointer;white-space:nowrap;transition:border-color .16s,background .16s,box-shadow .16s}
+.mh-user:hover{border-color:var(--gold-line);background:var(--gold-soft);box-shadow:0 1px 6px rgba(10,35,66,.06)}
+.mh-avatar{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-family:var(--serif);font-size:12.5px;font-weight:700;line-height:1}
+.mh-avatar-guest{background:var(--faint)}
+.mh-user b{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--navy);line-height:1}
+.mh-role{padding:1px 7px;border-radius:3px;border:1px solid transparent;font-size:10.5px;font-weight:700;line-height:1.5}
+.mh-role.student{background:#eaf1fa;color:#1e5aa8;border-color:#c7dbf4}
+.mh-role.teacher{background:#e9f5f0;color:#1c7357;border-color:#bfe3d5}
+.mh-role.mentor{background:#f0eef9;color:#574995;border-color:#d7d2ee}
+.mh-role.admin{background:#fbf3e6;color:#9a6420;border-color:#ebd5b2}
+.mh-caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--faint);flex:none}
+.mh-menu{position:absolute;right:0;top:calc(100% + 9px);min-width:212px;padding:6px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 14px 34px rgba(10,35,66,.18);display:none;z-index:90}
+.mh-menu.is-open{display:block}
+.mh-menu-head{display:block;padding:8px 10px 10px;margin-bottom:4px;border-bottom:1px solid var(--line-2)}
+.mh-menu-head b{display:block;font-family:var(--serif);font-size:13.5px;color:var(--navy)}
+.mh-menu-head small{display:block;margin-top:2px;font-size:11px;color:var(--muted)}
+.mh-menu a,.mh-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:var(--r);background:none;color:var(--ink-2);font-family:var(--sans);font-size:12.5px;font-weight:600;text-align:left;line-height:1.4}
+.mh-menu a:hover,.mh-menu button:hover{background:var(--sheet-3);color:var(--navy)}
+.mh-menu .ico{width:14px;height:14px;color:var(--gold)}
+.gov-login.is-off{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 15px;border-radius:var(--r);border:1px solid transparent;font-size:12.5px;font-weight:600;line-height:1;white-space:nowrap;transition:background .16s,border-color .16s,color .16s}
 .btn .ico{width:14px;height:14px}
 .btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -467,10 +489,13 @@ html.is-embedded .course-aside{position:static}
   .course-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
   .search{width:100%}
   .footer-right{text-align:left}
+  .mh-user{padding:0 9px 0 5px;gap:6px}
+  .mh-user b{display:none}
+  .mh-menu{right:-4px;min-width:196px}
 }
 @media print{
   body{background:#fff}
-  .masthead-actions,.navbar,.chipbar,.gov-strip .sep{display:none!important}
+  .masthead-actions,.mast-actions,.mh-user-wrap,.navbar,.chipbar,.gov-strip .sep{display:none!important}
   .cover{box-shadow:none}
   .section{page-break-inside:avoid}
   .card,.course,.stage{box-shadow:none}

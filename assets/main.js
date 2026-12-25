@@ -15,8 +15,6 @@
   if (popout) popout.addEventListener('click', function(){
     window.open(location.href.replace(/([?&])embed=1&?/, '$1'), '_blank', 'noopener');
   });
-  var printBtn = document.getElementById('printBtn');
-  if (printBtn) printBtn.addEventListener('click', function(){ window.print(); });
 
   /* 2. 向博达网站群父页面上报高度（用于 iframe 自动撑高） */
   function reportHeight(){
@@ -39,37 +37,37 @@
   /* 3. 一级栏目悬停弹出二级标题 + 导航高亮 */
   var COL_MENU = {
     overview: [
-      ['home.html?v=20261225n#portals', '六大栏目入口与项目接力链'],
-      ['home.html?v=20261225n#rationale', '改革缘起与建设定位'],
-      ['home.html?v=20261225n#chain', '贯穿式项目设计与四段接力']
+      ['home.html?v=20261225o#portals', '六大栏目入口与项目接力链'],
+      ['home.html?v=20261225o#rationale', '改革缘起与建设定位'],
+      ['home.html?v=20261225o#chain', '贯穿式项目设计与四段接力']
     ],
     courses: [
-      ['courses.html?v=20261225n#courses', '四门国家级一流课程'],
-      ['obe.html?v=20261225n#obe', '能力达成矩阵与「两性一度」对标'],
-      ['obe.html?v=20261225n#logic', '模块化重构与知识能力图谱'],
-      ['team.html?v=20261225n#team', '「校内教师 + 企业专家 + 期刊科研人员」三元协同']
+      ['courses.html?v=20261225o#courses', '四门国家级一流课程'],
+      ['obe.html?v=20261225o#obe', '能力达成矩阵与「两性一度」对标'],
+      ['obe.html?v=20261225o#logic', '模块化重构与知识能力图谱'],
+      ['team.html?v=20261225o#team', '「校内教师 + 企业专家 + 期刊科研人员」三元协同']
     ],
     guidebook: [
-      ['guidebook.html?v=20261225n#source', '项目来源与任务拆解'],
-      ['guidebook.html?v=20261225n#through', '分章任务说明与实施闭环'],
-      ['guidebook.html?v=20261225n#update', '产业内容年度更新机制']
+      ['guidebook.html?v=20261225o#source', '项目来源与任务拆解'],
+      ['guidebook.html?v=20261225o#through', '分章任务说明与实施闭环'],
+      ['guidebook.html?v=20261225o#update', '产业内容年度更新机制']
     ],
     'student-guidebook': [
-      ['student-guidebook.html?v=20261225n#map', '课程群学习地图'],
-      ['student-guidebook.html?v=20261225n#learn', '怎么学、怎么做'],
-      ['student-guidebook.html?v=20261225n#submit', '怎么交：成果清单与提交规范'],
-      ['student-guidebook.html?v=20261225n#evaluate', '怎么评：五节点全过程评价与四维量表']
+      ['student-guidebook.html?v=20261225o#map', '课程群学习地图'],
+      ['student-guidebook.html?v=20261225o#learn', '怎么学、怎么做'],
+      ['student-guidebook.html?v=20261225o#submit', '怎么交：成果清单与提交规范'],
+      ['student-guidebook.html?v=20261225o#evaluate', '怎么评：五节点全过程评价与四维量表']
     ],
     resources: [
-      ['resources.html?v=20261225n#resources', '申报支撑材料与共享资源导览'],
-      ['resources.html?v=20261225n#data', '平台公开数据与统计口径说明']
+      ['resources.html?v=20261225o#resources', '申报支撑材料与共享资源导览'],
+      ['resources.html?v=20261225o#data', '平台公开数据与统计口径说明']
     ],
     projects: [
-      ['projects.html?v=20261225n#source', '真实项目来源与产业支撑'],
-      ['projects.html?v=20261225n#chain', 'P1—P4 阶段成果链与交接关系'],
-      ['projects.html?v=20261225n#templates', '项目资源包与运行保障'],
-      ['assessment.html?v=20261225n#eval', '全过程多元考核评价体系'],
-      ['assessment.html?v=20261225n#outcomes', '课程特色与创新、预期建设成果']
+      ['projects.html?v=20261225o#source', '真实项目来源与产业支撑'],
+      ['projects.html?v=20261225o#chain', 'P1—P4 阶段成果链与交接关系'],
+      ['projects.html?v=20261225o#templates', '项目资源包与运行保障'],
+      ['assessment.html?v=20261225o#eval', '全过程多元考核评价体系'],
+      ['assessment.html?v=20261225o#outcomes', '课程特色与创新、预期建设成果']
     ]
   };
   Array.prototype.forEach.call(document.querySelectorAll('.navbar .nav-item'), function(item){
@@ -252,17 +250,68 @@
     if (resSearch) resSearch.addEventListener('input', function(){ resKw = resSearch.value.trim().toLowerCase(); applyRes(); });
   }
 
-  /* 7. 顶部平台登录入口：已登录时显示姓名与角色并直达工作台 */
+  /* 7. 页眉用户身份与权限胶囊（占据原「打印」按钮位置） */
   (function(){
-    var entry = document.querySelector('[data-login-entry]');
-    if (!entry) return;
+    var VER = '20261225o';
+    var COLORS = { student:'#1e5aa8', teacher:'#1c7357', mentor:'#574995', admin:'#9a6420' };
+    var host = document.querySelector('.mast-actions');
+    var sess = null;
     try {
       var raw = localStorage.getItem('neau_course_session_v1');
-      var sess = raw ? JSON.parse(raw) : null;
-      if (sess && sess.name && sess.roleLabel) {
-        entry.setAttribute('href', 'workspace.html?v=20261225n');
-        entry.innerHTML = '<svg class="ico"><use href="#i-users"/></svg>' + sess.name + ' · ' + sess.roleLabel;
-      }
-    } catch(e) {}
+      var obj = raw ? JSON.parse(raw) : null;
+      if (obj && obj.account && obj.role) sess = obj;
+    } catch(e) { sess = null; }
+
+    /* 机构条右侧的「平台登录」入口：已登录时收起，身份信息统一显示在页眉 */
+    var entry = document.querySelector('[data-login-entry]');
+    if (entry) entry.classList.toggle('is-off', !!sess);
+    if (!host) return;
+
+    var wrap = document.createElement('span');
+    wrap.className = 'mh-user-wrap';
+
+    if (!sess) {
+      wrap.innerHTML = '<a class="mh-user" href="index.html?v=' + VER + '" title="尚未登录，点击前往登录页">' +
+        '<span class="mh-avatar mh-avatar-guest">未</span><b>未登录</b><span class="mh-role">去登录</span><i class="mh-caret"></i></a>';
+    } else {
+      var color = COLORS[sess.role] || '#0a2342';
+      wrap.innerHTML =
+        '<span class="mh-user" id="mhUser" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" title="' + (sess.unit || sess.roleLabel) + '">' +
+          '<span class="mh-avatar" style="background:' + color + '">' + sess.name.charAt(0) + '</span>' +
+          '<b>' + sess.name + '</b>' +
+          '<span class="mh-role ' + sess.role + '">' + sess.roleLabel + '</span>' +
+          '<i class="mh-caret"></i>' +
+        '</span>' +
+        '<span class="mh-menu" id="mhMenu" role="menu">' +
+          '<span class="mh-menu-head"><b>' + sess.name + '</b><small>' + (sess.unit || sess.roleLabel) + '</small></span>' +
+          '<a role="menuitem" href="workspace.html?v=' + VER + '"><svg class="ico"><use href="#i-target"/></svg>我的工作台 · ' + sess.roleLabel + '</a>' +
+          '<a role="menuitem" href="login.html?v=' + VER + '"><svg class="ico"><use href="#i-users"/></svg>切换账号</a>' +
+          '<button type="button" role="menuitem" id="mhLogout"><svg class="ico"><use href="#i-loop"/></svg>退出登录</button>' +
+        '</span>';
+    }
+
+    var cta = host.querySelector('.btn-primary');
+    if (cta) host.insertBefore(wrap, cta); else host.appendChild(wrap);
+
+    var chip = wrap.querySelector('.mh-user');
+    var menu = wrap.querySelector('.mh-menu');
+    if (!chip || !menu) return;
+    function closeMenu(){ menu.classList.remove('is-open'); chip.setAttribute('aria-expanded', 'false'); }
+    function openMenu(){ menu.classList.add('is-open'); chip.setAttribute('aria-expanded', 'true'); }
+    chip.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (menu.classList.contains('is-open')) closeMenu(); else openMenu();
+    });
+    chip.addEventListener('keydown', function(e){
+      var k = e.key || '';
+      if (k === 'Enter' || k === ' ' || k === 'Spacebar') { e.preventDefault(); chip.click(); }
+    });
+    document.addEventListener('click', function(e){ if (!wrap.contains(e.target)) closeMenu(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+    var out = wrap.querySelector('#mhLogout');
+    if (out) out.addEventListener('click', function(){
+      try { localStorage.removeItem('neau_course_session_v1'); } catch(e) {}
+      location.replace('index.html?v=' + VER);
+    });
   })();
 })();
