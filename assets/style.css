@@ -595,3 +595,16 @@ html.is-embedded .course-aside{position:static}
   .chipbar .search{margin-left:0}
 }
 @media print{.nav-drop{display:none!important}}
+
+/* 小屏页眉精简：隐藏英文机构行，标题独占一行换行，避免竖排挤压 */
+@media(max-width:640px){
+  .mast-org{display:none}
+  .masthead-in{flex-wrap:wrap;gap:10px 12px;padding:8px 16px;min-height:64px}
+  .mast-txt{flex:1 1 100%;order:3}
+  .masthead-actions,.mast-actions{order:2;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  .mast-actions .btn-embed{display:none}
+  .mh-user-wrap{display:none!important}
+  .mast-title{font-size:14px;line-height:1.4}
+  .masthead-in{padding:8px 12px}
+  .mast-actions .btn{padding:0 10px;font-size:12px}
+}
