@@ -265,7 +265,7 @@ main{padding:26px 0 0}
 .module{padding:11px 12px;background:var(--sheet-2);border:1px solid var(--line-2);border-top:2px solid var(--gold-line);transition:border-color .15s,background .15s}
 .module:hover{border-color:var(--gold);background:var(--gold-soft)}
 .module .idx{font-family:var(--num);font-size:10.5px;font-weight:700;color:var(--gold)}
-.module .name{margin-top:2px;font-size:13px;font-weight:700;color:var(--navy)}
+.module .name{margin-top:0;font-size:13px;font-weight:700;color:var(--navy)}
 .module .from{margin-top:2px;font-size:10.5px;color:var(--faint)}
 .restruct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .restruct-box{padding:12px 14px;background:var(--sheet-2);border:1px solid var(--line-2)}
@@ -278,7 +278,7 @@ main{padding:26px 0 0}
 .four-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
 .four-card{padding:17px 19px;background:var(--sheet);border:1px solid var(--line);border-top:2px solid var(--gold)}
 .four-card .num{font-family:var(--num);font-size:11.5px;font-weight:700;color:var(--gold)}
-.four-card h4{margin-top:6px;font-family:var(--serif);font-size:14.5px;font-weight:700;color:var(--navy)}
+.four-card h4{margin-top:0;font-family:var(--serif);font-size:14.5px;font-weight:700;color:var(--navy)}
 .four-card p{margin-top:7px;font-size:12px;color:var(--muted);line-height:1.7}
 
 /* ===== 六、团队 ===== */
@@ -324,7 +324,7 @@ main{padding:26px 0 0}
 .feat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .feat{padding:20px;border-top:2px solid var(--gold)}
 .feat .no{font-family:var(--num);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.06em}
-.feat .ico{width:20px;height:20px;color:var(--navy);margin-top:10px}
+.feat .ico{width:20px;height:20px;color:var(--navy)}
 .feat h3{margin-top:9px;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--navy)}
 .feat p{margin-top:7px;font-size:12px;color:var(--ink-2);line-height:1.75;text-align:justify}
 .out-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:15px}
@@ -487,7 +487,7 @@ html.is-embedded .course-aside{position:static}
 .portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .portal-card{position:relative;display:flex;flex-direction:column;gap:7px;padding:19px 21px 17px;background:var(--sheet);border:1px solid var(--line);border-top:3px solid var(--navy);transition:transform .18s,box-shadow .18s,border-color .18s}
 .portal-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -22px rgba(10,35,66,.5);border-color:var(--gold-line)}
-.portal-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.portal-top{display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .portal-id{font-family:var(--num);font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.08em}
 .portal-card .ico{width:21px;height:21px;color:var(--navy-3)}
 .portal-card h3{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--navy);letter-spacing:.02em}
