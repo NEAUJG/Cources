@@ -39,36 +39,37 @@
   /* 3. 一级栏目悬停弹出二级标题 + 导航高亮 */
   var COL_MENU = {
     overview: [
-      ['index.html?v=20261225j#portals', '栏目导航'],
-      ['index.html?v=20261225j#rationale', '改革缘起与建设定位'],
-      ['index.html?v=20261225j#chain', '贯穿式项目接力']
+      ['index.html?v=20261225k#portals', '六大栏目入口与项目接力链'],
+      ['index.html?v=20261225k#rationale', '改革缘起与建设定位'],
+      ['index.html?v=20261225k#chain', '贯穿式项目设计与四段接力']
     ],
     courses: [
-      ['obe.html?v=20261225j#obe', 'OBE 能力矩阵'],
-      ['obe.html?v=20261225j#logic', '知识图谱'],
-      ['team.html?v=20261225j#team', '三元协同团队']
+      ['courses.html?v=20261225k#courses', '四门国家级一流课程'],
+      ['obe.html?v=20261225k#obe', '能力达成矩阵与「两性一度」对标'],
+      ['obe.html?v=20261225k#logic', '模块化重构与知识能力图谱'],
+      ['team.html?v=20261225k#team', '「校内教师 + 企业专家 + 期刊科研人员」三元协同']
     ],
     guidebook: [
-      ['guidebook.html?v=20261225j#source', '项目来源与拆解'],
-      ['guidebook.html?v=20261225j#through', '课程贯穿设计'],
-      ['guidebook.html?v=20261225j#update', '产业内容更新机制']
+      ['guidebook.html?v=20261225k#source', '项目来源与任务拆解'],
+      ['guidebook.html?v=20261225k#through', '分章任务说明与实施闭环'],
+      ['guidebook.html?v=20261225k#update', '产业内容年度更新机制']
     ],
     'student-guidebook': [
-      ['student-guidebook.html?v=20261225j#map', '学习地图'],
-      ['student-guidebook.html?v=20261225j#learn', '怎么学 / 怎么做'],
-      ['student-guidebook.html?v=20261225j#submit', '怎么交'],
-      ['student-guidebook.html?v=20261225j#evaluate', '怎么评']
+      ['student-guidebook.html?v=20261225k#map', '课程群学习地图'],
+      ['student-guidebook.html?v=20261225k#learn', '怎么学、怎么做'],
+      ['student-guidebook.html?v=20261225k#submit', '怎么交：成果清单与提交规范'],
+      ['student-guidebook.html?v=20261225k#evaluate', '怎么评：五节点全过程评价与四维量表']
     ],
     resources: [
-      ['resources.html?v=20261225j#resFilter', '资源分类检索'],
-      ['resources.html?v=20261225j#resources', '申报支撑材料'],
-      ['resources.html?v=20261225j#data', '数据口径说明']
+      ['resources.html?v=20261225k#resources', '申报支撑材料与共享资源导览'],
+      ['resources.html?v=20261225k#data', '平台公开数据与统计口径说明']
     ],
     projects: [
-      ['projects.html?v=20261225j#chain', '四段成果链'],
-      ['projects.html?v=20261225j#templates', '任务书与成果模板'],
-      ['assessment.html?v=20261225j#eval', '考核评价体系'],
-      ['assessment.html?v=20261225j#outcomes', '特色与预期成果']
+      ['projects.html?v=20261225k#source', '真实项目来源与产业支撑'],
+      ['projects.html?v=20261225k#chain', 'P1—P4 阶段成果链与交接关系'],
+      ['projects.html?v=20261225k#templates', '项目资源包与运行保障'],
+      ['assessment.html?v=20261225k#eval', '全过程多元考核评价体系'],
+      ['assessment.html?v=20261225k#outcomes', '课程特色与创新、预期建设成果']
     ]
   };
   Array.prototype.forEach.call(document.querySelectorAll('.navbar .nav-item'), function(item){
