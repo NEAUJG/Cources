@@ -480,15 +480,12 @@ html.is-embedded .course-aside{position:static}
 .sb-head{display:flex;align-items:center;gap:8px;padding:13px 16px 12px;border-bottom:1px solid var(--line-2)}
 .sb-head .sb-ico{display:inline-flex;color:var(--gold)}
 .sb-head .sb-ico .ico{width:15px;height:15px}
-.sb-head .sb-num{font-family:var(--num);font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em}
 .sb-head b{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--navy);letter-spacing:.02em}
 .sb-cap{padding:11px 16px 6px;font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--faint)}
 .sb-list{display:flex;flex-direction:column;padding:0 0 8px}
-.sb-list a{display:flex;align-items:flex-start;gap:9px;padding:9px 14px;border-left:3px solid transparent;font-family:var(--serif);font-size:13.5px;font-weight:700;line-height:1.5;color:var(--ink-2);transition:background .15s,color .15s,border-color .15s}
-.sb-list a i{font-family:var(--num);font-size:11px;font-style:normal;font-weight:700;color:var(--gold);letter-spacing:.04em;padding-top:2px;flex:none}
+.sb-list a{display:flex;align-items:flex-start;gap:9px;padding:9px 14px 9px 16px;border-left:3px solid transparent;font-family:var(--serif);font-size:13.5px;font-weight:700;line-height:1.5;color:var(--ink-2);transition:background .15s,color .15s,border-color .15s}
 .sb-list a:hover{background:var(--sheet-2);color:var(--navy);border-left-color:var(--gold-line)}
 .sb-list a.is-active{background:var(--gold-soft);color:var(--navy);border-left-color:var(--gold)}
-.sb-foot{padding:10px 16px;border-top:1px solid var(--line-2);font-family:var(--num);font-size:11px;letter-spacing:.08em;color:var(--faint)}
 
 .portal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -557,7 +554,6 @@ html.is-embedded .course-aside{position:static}
   .sb-list{flex-direction:row;flex-wrap:wrap;padding:0 8px 8px}
   .sb-list a{padding:8px 10px;border-left:0;border-bottom:2px solid transparent;font-size:12.5px}
   .sb-list a.is-active{border-bottom-color:var(--gold)}
-  .sb-foot{display:none}
 }
 @media(max-width:640px){
   .portal-grid{grid-template-columns:1fr}
