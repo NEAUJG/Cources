@@ -3,7 +3,7 @@
   'use strict';
   var SESSION_KEY = 'neau_course_session_v1';
   var LAST_KEY = 'neau_course_last_account';
-  var VER = '20261225w';
+  var VER = '20261225x';
 
   var ACCOUNTS = [
     {
@@ -68,7 +68,7 @@
         { label: '数据采集', href: 'workspace.html?v=' + VER + '#data' }
       ],
       stats: [
-        { value: '4', unit: '门', label: '任教国家级一流课程' },
+        { value: '3', unit: '门', label: '任教国家级一流课程' },
         { value: '3', unit: '项', label: '待审核阶段成果（教学模拟）' },
         { value: '2', unit: '项', label: '待发起阶段交接（教学模拟）' },
         { value: '12', unit: '次', label: '共享资源引用（教学模拟）' }
